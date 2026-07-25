@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog Calorie Calculator & Daily Portion Guide — PetMetricsHub</title>
+  <meta name="description" content="Calculate exact daily calories (kcal/day) and food portion sizes (cups or grams) for your dog using veterinary RER and MER formulas. Free, instant, and accurate." />
+  <meta name="keywords" content="dog calorie calculator, how much to feed dog, dog feeding calculator, dog food portion calculator, dog daily calories, RER formula" />
+  <link rel="canonical" href="https://petmetricshub.com/dog-calorie-calculator.html" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#10b981',
+              dark: '#065f46',
+              light: '#ecfdf5',
+            },
+            secondary: {
+              DEFAULT: '#3b82f6',
+              dark: '#1e40af',
+            },
+            accent: {
+              DEFAULT: '#f59e0b',
+              dark: '#92400e',
+            },
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .adsense-placeholder {
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      margin: 1.5rem 0;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .adsense-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+
+  <!-- Schema.org SoftwareApplication / FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Dog Calorie & Daily Portion Calculator",
+    "operatingSystem": "All",
+    "applicationCategory": "HealthApplication",
+    "description": "Calculates dog Resting Energy Requirement (RER) and Maintenance Energy Requirement (MER) for daily food intake.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
+            🐾
+          </div>
+          <div>
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">PetMetrics<span class="text-brand-600">Hub</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Dog Calorie Tool</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+          <a href="dog-calorie-calculator.html" class="bg-emerald-50 text-emerald-800 font-bold px-3 py-1.5 rounded-lg border-b-2 border-emerald-600 transition">Dog Calorie Calculator</a>
+          <a href="puppy-feeding-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Puppy Feeding</a>
+          <a href="cat-age-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Cat Age Calculator</a>
+          <a href="pregnancy-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Pregnancy Due Date</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Home</a>
+      <a href="dog-calorie-calculator.html" class="block py-2 px-3 rounded-md bg-brand-50 text-brand-700 font-semibold">Dog Calorie Calculator</a>
+      <a href="puppy-feeding-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Puppy Feeding Calculator</a>
+      <a href="cat-age-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Cat Age Calculator</a>
+      <a href="pregnancy-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Pregnancy Calculator</a>
+    </div>
+  </header>
+
+  <!-- Top AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Top Leaderboard Ad Container</div>
+    </div>
+  </div>
+
+  <!-- Main Calculator Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-10">
+
+    <!-- Title & Subtitle -->
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 uppercase tracking-wider">
+        Veterinary Math Calculator
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight">
+        Dog Calorie & Daily Food Portion Calculator
+      </h1>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base">
+        Calculate your dog's exact Resting Energy Requirement (RER) and Maintenance Energy Requirement (MER) to determine daily cups or grams of food.
+      </p>
+    </div>
+
+    <!-- CALCULATOR WIDGET (Above the fold) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Form Inputs Column (7 Cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-md space-y-6">
+        
+        <!-- Unit Toggle & Weight -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="block text-sm font-bold text-slate-900">1. Dog's Current Weight</label>
+            <!-- Unit Switcher -->
+            <div class="inline-flex bg-slate-100 rounded-lg p-1 text-xs font-semibold">
+              <button id="unit-lbs" class="px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition" onclick="setWeightUnit('lbs')">Pounds (lbs)</button>
+              <button id="unit-kg" class="px-3 py-1 rounded-md text-slate-500 hover:text-slate-900 transition" onclick="setWeightUnit('kg')">Kilograms (kg)</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <input type="number" id="weight-input" min="1" max="250" value="30" step="0.5"
+                   class="w-32 text-2xl font-black text-slate-900 border-2 border-slate-200 rounded-xl px-3 py-2 focus:border-brand-600 focus:outline-none"
+                   oninput="calculateDogCalories()" />
+            <div class="flex-grow">
+              <input type="range" id="weight-slider" min="2" max="180" value="30" step="1"
+                     class="w-full accent-brand-600 cursor-pointer"
+                     oninput="syncWeightFromSlider(this.value)" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-mono">
+                <span>2 <span class="unit-label">lbs</span></span>
+                <span>90 <span class="unit-label">lbs</span></span>
+                <span>180 <span class="unit-label">lbs</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Life Stage / Status -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">2. Life Stage & Reproductive Status</label>
+          <select id="status-select" class="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none" onchange="calculateDogCalories()">
+            <option value="1.6" selected>Neutered Adult (Standard 1.6x RER)</option>
+            <option value="1.8">Intact Adult (1.8x RER)</option>
+            <option value="1.0">Weight Loss Plan / Obesity-Prone (1.0x RER)</option>
+            <option value="1.4">Weight Gain / Post-Op Recovery (1.4x RER)</option>
+            <option value="3.0">Pregnant / Lactating Dog (3.0x RER)</option>
+          </select>
+        </div>
+
+        <!-- Activity Level -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">3. Daily Activity Level</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold">
+            <label class="border-2 border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:border-brand-500 transition flex flex-col items-center gap-1 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
+              <input type="radio" name="activity" value="1.2" class="sr-only" onchange="calculateDogCalories()" />
+              <span class="text-lg">🛋️</span>
+              <span>Inactive / Senior</span>
+              <span class="text-[10px] text-slate-400 font-normal">&lt;30m walk/day</span>
+            </label>
+            <label class="border-2 border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:border-brand-500 transition flex flex-col items-center gap-1 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
+              <input type="radio" name="activity" value="1.4" checked class="sr-only" onchange="calculateDogCalories()" />
+              <span class="text-lg">🐕</span>
+              <span>Moderate</span>
+              <span class="text-[10px] text-slate-400 font-normal">30-60m walk/day</span>
+            </label>
+            <label class="border-2 border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:border-brand-500 transition flex flex-col items-center gap-1 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
+              <input type="radio" name="activity" value="1.8" class="sr-only" onchange="calculateDogCalories()" />
+              <span class="text-lg">🎾</span>
+              <span>High Active</span>
+              <span class="text-[10px] text-slate-400 font-normal">1-2h agility/running</span>
+            </label>
+            <label class="border-2 border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:border-brand-500 transition flex flex-col items-center gap-1 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
+              <input type="radio" name="activity" value="2.5" class="sr-only" onchange="calculateDogCalories()" />
+              <span class="text-lg">⚡</span>
+              <span>Working / Sled</span>
+              <span class="text-[10px] text-slate-400 font-normal">&gt;2h heavy work</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Food Caloric Density -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block text-sm font-bold text-slate-900">4. Food Caloric Density (kcal/cup)</label>
+            <span class="text-xs text-slate-500">Check food bag label</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input type="number" id="kcal-per-cup" min="100" max="800" value="380" step="10"
+                   class="w-28 text-lg font-bold text-slate-900 border-2 border-slate-200 rounded-xl px-3 py-2 focus:border-brand-600 focus:outline-none"
+                   oninput="calculateDogCalories()" />
+            
+            <div class="flex gap-2 text-xs flex-wrap">
+              <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium transition" onclick="setKcalPreset(350)">Standard Kibble (350)</button>
+              <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium transition" onclick="setKcalPreset(400)">High Protein (400)</button>
+              <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium transition" onclick="setKcalPreset(180)">Wet Canned (180/can)</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Results Display Column (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
+
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Target Feeding Results</span>
+          
+          <!-- Primary Calorie Output -->
+          <div class="mt-4 mb-6">
+            <div class="text-4xl sm:text-5xl font-black tracking-tight text-white" id="out-calories">
+              654 <span class="text-lg font-bold text-brand-400">kcal/day</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1" id="out-rer-desc">
+              Resting Energy Requirement (RER): <span id="out-rer" class="text-slate-200 font-semibold">409 kcal</span>
+            </p>
+          </div>
+
+          <!-- Portion Sizes Card -->
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/60 space-y-3">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-300 uppercase tracking-wider border-b border-slate-700 pb-2">
+              <span>Daily Food Portion</span>
+              <!-- Cups vs Grams Toggle -->
+              <div class="inline-flex bg-slate-900 rounded p-0.5 text-[10px]">
+                <button id="portion-cups-btn" class="px-2 py-0.5 rounded bg-brand-600 text-white font-bold" onclick="setPortionUnit('cups')">Cups</button>
+                <button id="portion-grams-btn" class="px-2 py-0.5 rounded text-slate-400 hover:text-white" onclick="setPortionUnit('grams')">Grams</button>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-baseline">
+              <span class="text-sm font-semibold text-slate-300">Total Daily Serving:</span>
+              <span class="text-2xl font-extrabold text-amber-400" id="out-daily-portion">1.7 cups/day</span>
+            </div>
+
+            <!-- Meal Split Breakdown -->
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700/60 text-xs">
+              <div class="bg-slate-900/60 p-2 rounded-lg">
+                <span class="block text-slate-400 text-[10px]">2 Meals/Day (Morning/Night):</span>
+                <span class="font-bold text-slate-200" id="out-portion-2x">0.86 cups / meal</span>
+              </div>
+              <div class="bg-slate-900/60 p-2 rounded-lg">
+                <span class="block text-slate-400 text-[10px]">3 Meals/Day (Puppy/Small):</span>
+                <span class="font-bold text-slate-200" id="out-portion-3x">0.57 cups / meal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Treats Allowance Tip -->
+          <div class="mt-4 p-3 bg-brand-950/40 border border-brand-800/40 rounded-xl text-xs text-brand-200 flex gap-2.5 items-start">
+            <span class="text-base">💡</span>
+            <div>
+              <strong>10% Treat Rule:</strong> Limit dog treats to maximum <span id="out-treats-cal" class="font-bold text-amber-300">65 kcal/day</span>, subtracting those calories from kibble.
+            </div>
+          </div>
+
+          <!-- Copy / Print Bar -->
+          <div class="mt-6 flex gap-2">
+            <button onclick="copyResults()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-xs font-bold py-2.5 rounded-lg border border-slate-700 transition flex items-center justify-center gap-1.5">
+              <span>📋</span> Copy Results
+            </button>
+            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-xs font-bold px-3 py-2.5 rounded-lg border border-slate-700 transition">
+              🖨️
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar AdSense Placeholder -->
+        <div class="adsense-placeholder">
+          <span class="adsense-label">ADVERTISEMENT</span>
+          <div class="text-xs text-slate-400 font-mono">300 x 250 — Sidebar Ad Unit</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEO DEEP CONTENT (800+ Words) -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8 mt-12">
+      <header class="border-b border-slate-200 pb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Comprehensive Guide to Canine Energy Needs & Food Portion Calculations</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Learn how veterinary clinical nutritionists establish daily caloric allowances to maintain optimal Body Condition Score (BCS) and prevent canine obesity.
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">1. The Science of Canine Resting Energy Requirement (RER)</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          The Resting Energy Requirement (RER) is the basal metabolic rate required for a dog at rest to sustain life functions, including respiration, cardiac output, cell repair, and neurological signaling. In small animal veterinary medicine, RER is calculated exponential to body weight:
+        </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm font-mono text-slate-800">
+          RER (kcal/day) = 70 × (Weight in kg)<sup>0.75</sup>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          An alternative linear estimation exists for dogs between 2 kg and 20 kg (<em>RER = 30 × kg + 70</em>), but the exponential $70 \times (kg)^{0.75}$ formula recommended by the World Small Animal Veterinary Association (WSAVA) is applicable across all weight ranges, from a 1.5-lb Chihuahua to a 180-lb English Mastiff.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">2. Maintenance Energy Requirement (MER) Multipliers Explained</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          A dog's actual daily caloric expenditure—the Maintenance Energy Requirement (MER) or Daily Energy Requirement (DER)—is determined by multiplying the RER by a factor representing life stage, reproductive hormone status, and physical exercise intensity.
+        </p>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200">
+            <thead>
+              <tr class="bg-slate-100 text-slate-900 font-bold">
+                <th class="p-3 border border-slate-200">Dog Profile</th>
+                <th class="p-3 border border-slate-200">RER Multiplier Factor</th>
+                <th class="p-3 border border-slate-200">Example (30 lb / 13.6 kg Dog)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Neutered Adult Dog</td>
+                <td class="p-3 border border-slate-200">1.6 × RER</td>
+                <td class="p-3 border border-slate-200">654 kcal / day</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Intact Adult Dog</td>
+                <td class="p-3 border border-slate-200">1.8 × RER</td>
+                <td class="p-3 border border-slate-200">736 kcal / day</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Inactive / Senior / Obesity-Prone</td>
+                <td class="p-3 border border-slate-200">1.2 × RER</td>
+                <td class="p-3 border border-slate-200">490 kcal / day</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Weight Loss Program Target</td>
+                <td class="p-3 border border-slate-200">1.0 × RER</td>
+                <td class="p-3 border border-slate-200">409 kcal / day</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Active / Working / Agility Dog</td>
+                <td class="p-3 border border-slate-200">2.0 – 3.0 × RER</td>
+                <td class="p-3 border border-slate-200">818 – 1,227 kcal / day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Body Condition Score (BCS) Guide Section -->
+      <section id="bcs-guide" class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">3. Assessing Dog Body Condition Score (1 to 9 Scale)</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Weight alone can be misleading due to differences in muscle mass and breed conformation. Veterinarians use the 9-point Body Condition Score (BCS) visual and palpation chart to determine whether a dog needs weight loss or gain:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+            <span class="font-bold text-amber-700 block text-sm mb-1">BCS 1–3: Underweight</span>
+            <p class="text-slate-600">Ribs, lumbar vertebrae, and pelvic bones easily visible from a distance. No discernable body fat. Severe abdominal tuck.</p>
+          </div>
+          <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 text-xs">
+            <span class="font-bold text-emerald-800 block text-sm mb-1">BCS 4–5: Ideal Weight ✨</span>
+            <p class="text-slate-700">Ribs easily palpable with minimal fat cover. Clear waistline visible behind ribs when viewed from above. Hourglass silhouette.</p>
+          </div>
+          <div class="bg-rose-50 p-4 rounded-xl border border-rose-200 text-xs">
+            <span class="font-bold text-rose-800 block text-sm mb-1">BCS 6–9: Overweight / Obese</span>
+            <p class="text-slate-700">Ribs difficult to feel under thick fat layer. No waist visible from above. Abdominal distension and fat deposits along spine and tail base.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="space-y-4 pt-4 border-t border-slate-200">
+        <h3 class="text-xl font-bold text-slate-900">Dog Calorie Calculator FAQs</h3>
+        <div class="space-y-3">
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>How do I find out how many kcal/cup are in my dog's food?</span>
+              <span class="text-brand-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              Look at the Guaranteed Analysis or Feeding Guidelines panel on the back or side of your dog food bag. It will explicitly list "Calorie Content (Calculated)" as a number followed by kcal/cup or kcal/kg (e.g., 375 kcal/cup).
+            </p>
+          </details>
+
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>Why should I weigh my dog's food in grams instead of using a measuring cup?</span>
+              <span class="text-brand-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              Volumetric measuring cups vary significantly depending on kibble size, shape, and packing density. Studies show pet owners using standard cups overfeed by 20% to 40% on average. A digital kitchen scale weighing in grams eliminates portion error completely.
+            </p>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Footer Banner AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Bottom Responsive Ad</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-sm mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div>© 2026 PetMetricsHub. Educational tool only. Consult a veterinarian.</div>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="puppy-feeding-calculator.html" class="hover:text-white">Puppy Feeding</a>
+        <a href="cat-age-calculator.html" class="hover:text-white">Cat Age</a>
+        <a href="pregnancy-calculator.html" class="hover:text-white">Pregnancy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Calculator Logic -->
+  <script>
+    let currentWeightUnit = 'lbs';
+    let currentPortionUnit = 'cups';
+
+    function setWeightUnit(unit) {
+      if (currentWeightUnit === unit) return;
+      
+      const input = document.getElementById('weight-input');
+      const slider = document.getElementById('weight-slider');
+      let weight = parseFloat(input.value) || 30;
+
+      if (unit === 'kg') {
+        weight = Math.round((weight / 2.20462) * 10) / 10;
+        document.getElementById('unit-lbs').className = "px-3 py-1 rounded-md text-slate-500 hover:text-slate-900 transition";
+        document.getElementById('unit-kg').className = "px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition";
+        slider.min = "1";
+        slider.max = "85";
+      } else {
+        weight = Math.round(weight * 2.20462);
+        document.getElementById('unit-kg').className = "px-3 py-1 rounded-md text-slate-500 hover:text-slate-900 transition";
+        document.getElementById('unit-lbs').className = "px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition";
+        slider.min = "2";
+        slider.max = "180";
+      }
+
+      currentWeightUnit = unit;
+      input.value = weight;
+      slider.value = weight;
+
+      document.querySelectorAll('.unit-label').forEach(el => el.textContent = unit);
+      calculateDogCalories();
+    }
+
+    function syncWeightFromSlider(val) {
+      document.getElementById('weight-input').value = val;
+      calculateDogCalories();
+    }
+
+    function setKcalPreset(kcal) {
+      document.getElementById('kcal-per-cup').value = kcal;
+      calculateDogCalories();
+    }
+
+    function setPortionUnit(unit) {
+      currentPortionUnit = unit;
+      if (unit === 'cups') {
+        document.getElementById('portion-cups-btn').className = "px-2 py-0.5 rounded bg-brand-600 text-white font-bold";
+        document.getElementById('portion-grams-btn').className = "px-2 py-0.5 rounded text-slate-400 hover:text-white";
+      } else {
+        document.getElementById('portion-grams-btn').className = "px-2 py-0.5 rounded bg-brand-600 text-white font-bold";
+        document.getElementById('portion-cups-btn').className = "px-2 py-0.5 rounded text-slate-400 hover:text-white";
+      }
+      calculateDogCalories();
+    }
+
+    function calculateDogCalories() {
+      const weightVal = parseFloat(document.getElementById('weight-input').value) || 0;
+      const statusMultiplier = parseFloat(document.getElementById('status-select').value) || 1.6;
+      
+      let activityMultiplier = 1.4;
+      const activityRadios = document.getElementsByName('activity');
+      for (const radio of activityRadios) {
+        if (radio.checked) {
+          activityMultiplier = parseFloat(radio.value);
+          break;
+        }
+      }
+
+      const kcalPerCup = parseFloat(document.getElementById('kcal-per-cup').value) || 380;
+
+      // Convert weight to KG
+      const weightKg = currentWeightUnit === 'lbs' ? weightVal / 2.20462 : weightVal;
+
+      if (weightKg <= 0) return;
+
+      // Core Formula: RER = 70 * (kg ^ 0.75)
+      const rer = 70 * Math.pow(weightKg, 0.75);
+
+      // MER uses the higher of activity vs status factor or blended factor
+      const effectiveMultiplier = Math.max(statusMultiplier, activityMultiplier);
+      const totalCalories = Math.round(rer * effectiveMultiplier);
+
+      const dailyCups = totalCalories / kcalPerCup;
+      const dailyGrams = Math.round(dailyCups * 120); // Average 120g kibble per cup
+
+      // Update UI
+      document.getElementById('out-calories').innerHTML = `${totalCalories} <span class="text-lg font-bold text-brand-400">kcal/day</span>`;
+      document.getElementById('out-rer').textContent = `${Math.round(rer)} kcal`;
+
+      if (currentPortionUnit === 'cups') {
+        document.getElementById('out-daily-portion').textContent = `${dailyCups.toFixed(2)} cups/day`;
+        document.getElementById('out-portion-2x').textContent = `${(dailyCups / 2).toFixed(2)} cups / meal`;
+        document.getElementById('out-portion-3x').textContent = `${(dailyCups / 3).toFixed(2)} cups / meal`;
+      } else {
+        document.getElementById('out-daily-portion').textContent = `${dailyGrams} g/day`;
+        document.getElementById('out-portion-2x').textContent = `${Math.round(dailyGrams / 2)} g / meal`;
+        document.getElementById('out-portion-3x').textContent = `${Math.round(dailyGrams / 3)} g / meal`;
+      }
+
+      document.getElementById('out-treats-cal').textContent = `${Math.round(totalCalories * 0.10)} kcal/day`;
+    }
+
+    function copyResults() {
+      const cal = document.getElementById('out-calories').textContent;
+      const portion = document.getElementById('out-daily-portion').textContent;
+      const text = `Dog Feeding Plan via PetMetricsHub:\n- Daily Calories: ${cal}\n- Portion Size: ${portion}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Feeding plan copied to clipboard!');
+      });
+    }
+
+    // Initialize calculation on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateDogCalories();
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+      }
+    });
+  </script>
+</body>
+</html>

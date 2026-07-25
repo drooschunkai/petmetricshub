@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog & Cat Pregnancy Calculator (Gestation Timeline) — PetMetricsHub</title>
+  <meta name="description" content="Calculate estimated due date and week-by-week gestation milestones for pregnant dogs (63 days) and cats (65 days). Free veterinary whelping calendar tool." />
+  <meta name="keywords" content="dog pregnancy calculator, cat pregnancy calculator, pet gestation calculator, dog whelping date calculator, cat due date calculator, dog pregnancy timeline" />
+  <link rel="canonical" href="https://petmetricshub.com/pregnancy-calculator.html" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#10b981',
+              dark: '#065f46',
+              light: '#ecfdf5',
+            },
+            secondary: {
+              DEFAULT: '#3b82f6',
+              dark: '#1e40af',
+            },
+            accent: {
+              DEFAULT: '#f59e0b',
+              dark: '#92400e',
+            },
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .adsense-placeholder {
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      margin: 1.5rem 0;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .adsense-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+
+  <!-- Schema.org SoftwareApplication / FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Dog & Cat Pregnancy Gestation Calculator",
+    "operatingSystem": "All",
+    "applicationCategory": "HealthApplication",
+    "description": "Calculates pet due dates and provides an interactive week-by-week ultrasound and whelping milestone schedule."
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
+            ❤️
+          </div>
+          <div>
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">PetMetrics<span class="text-brand-600">Hub</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-rose-600">Pregnancy Gestation Tool</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+          <a href="dog-calorie-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Dog Calorie Calculator</a>
+          <a href="puppy-feeding-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Puppy Feeding</a>
+          <a href="cat-age-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Cat Age Calculator</a>
+          <a href="pregnancy-calculator.html" class="bg-emerald-50 text-emerald-800 font-bold px-3 py-1.5 rounded-lg border-b-2 border-emerald-600 transition">Pregnancy Due Date</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Home</a>
+      <a href="dog-calorie-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Dog Calorie Calculator</a>
+      <a href="puppy-feeding-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Puppy Feeding Calculator</a>
+      <a href="cat-age-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Cat Age Calculator</a>
+      <a href="pregnancy-calculator.html" class="block py-2 px-3 rounded-md bg-rose-50 text-rose-800 font-semibold">Pregnancy Calculator</a>
+    </div>
+  </header>
+
+  <!-- Top AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Leaderboard Ad Placement</div>
+    </div>
+  </div>
+
+  <!-- Main Calculator Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-10">
+
+    <!-- Header Title -->
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 uppercase tracking-wider">
+        Veterinary Gestation Estimator
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight">
+        Dog & Cat Pregnancy Gestation Calculator
+      </h1>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base">
+        Calculate your pet's expected due date and view an interactive week-by-week diagnostic timeline for ultrasound, x-ray count, nutrition scaling, and whelping preparation.
+      </p>
+    </div>
+
+    <!-- CALCULATOR WIDGET -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Form Inputs Column (6 Cols) -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-md space-y-6">
+
+        <!-- Species Selection -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">1. Select Pet Species</label>
+          <div class="grid grid-cols-2 gap-3 text-sm font-bold">
+            <button type="button" id="species-dog-btn" class="p-3 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-900 flex items-center justify-center gap-2 transition" onclick="setSpecies('dog')">
+              <span class="text-xl">🐶</span> Pregnant Dog (63 Days)
+            </button>
+            <button type="button" id="species-cat-btn" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 hover:border-rose-400 flex items-center justify-center gap-2 transition" onclick="setSpecies('cat')">
+              <span class="text-xl">🐱</span> Pregnant Cat (65 Days)
+            </button>
+          </div>
+        </div>
+
+        <!-- Mating / Ovulation Date -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="block text-sm font-bold text-slate-900">2. Mating / Ovulation Date</label>
+            <button type="button" class="text-xs font-bold text-rose-600 hover:underline" onclick="setMatingDateToday()">Set to Today</button>
+          </div>
+          <input type="date" id="mating-date-input"
+                 class="w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-base font-bold text-slate-900 focus:border-rose-600 focus:outline-none"
+                 onchange="calculatePregnancy()" />
+        </div>
+
+        <!-- Progress Summary Card -->
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+          <div class="flex justify-between text-xs font-bold text-slate-700">
+            <span>Gestation Progress</span>
+            <span id="out-progress-pct" class="text-rose-600">Day 1 / 63</span>
+          </div>
+          <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+            <div id="progress-bar" class="bg-rose-600 h-full w-0 transition-all duration-500"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Mating Date</span>
+            <span id="out-days-remaining" class="font-semibold text-slate-600">62 Days Remaining</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Results Display Column (6 Cols) -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Estimated Delivery Date</span>
+
+          <div class="mt-4 mb-6">
+            <div class="text-3xl sm:text-4xl font-black tracking-tight text-amber-400" id="out-due-date">
+              October 15, 2026
+            </div>
+            <p class="text-xs text-slate-300 mt-1" id="out-due-range">
+              Expected Delivery Window: <span class="text-white font-bold">Oct 10 – Oct 20, 2026</span>
+            </p>
+          </div>
+
+          <!-- Key Diagnostic Milestones List -->
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/60 space-y-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider border-b border-slate-700 pb-2">Upcoming Veterinary Milestones</h4>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between items-center p-2 bg-slate-900/60 rounded-lg">
+                <div class="flex items-center gap-2">
+                  <span>🔊</span>
+                  <div>
+                    <span class="font-bold text-slate-200 block">Ultrasound Window</span>
+                    <span class="text-[10px] text-slate-400">Heartbeat & fetal viability</span>
+                  </div>
+                </div>
+                <span class="font-bold text-rose-300" id="out-m1-date">Days 21 - 28</span>
+              </div>
+
+              <div class="flex justify-between items-center p-2 bg-slate-900/60 rounded-lg">
+                <div class="flex items-center gap-2">
+                  <span>🍖</span>
+                  <div>
+                    <span class="font-bold text-slate-200 block">Food Intake Boost (+30%)</span>
+                    <span class="text-[10px] text-slate-400">Switch to puppy/kitten formula</span>
+                  </div>
+                </div>
+                <span class="font-bold text-rose-300" id="out-m2-date">Day 35+</span>
+              </div>
+
+              <div class="flex justify-between items-center p-2 bg-slate-900/60 rounded-lg">
+                <div class="flex items-center gap-2">
+                  <span>🦴</span>
+                  <div>
+                    <span class="font-bold text-slate-200 block">X-Ray Skeleton Count</span>
+                    <span class="text-[10px] text-slate-400">Accurate puppy/kitten headcount</span>
+                  </div>
+                </div>
+                <span class="font-bold text-rose-300" id="out-m3-date">Days 45 - 50</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Copy / Print Bar -->
+          <div class="mt-6 flex gap-2">
+            <button onclick="copyPregnancyResults()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-xs font-bold py-2.5 rounded-lg border border-slate-700 transition flex items-center justify-center gap-1.5">
+              <span>📋</span> Copy Timeline
+            </button>
+            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-xs font-bold px-3 py-2.5 rounded-lg border border-slate-700 transition">
+              🖨️
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar AdSense Placeholder -->
+        <div class="adsense-placeholder">
+          <span class="adsense-label">ADVERTISEMENT</span>
+          <div class="text-xs text-slate-400 font-mono">300 x 250 — Sidebar Ad Unit</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- WEEK-BY-WEEK INTERACTIVE TIMELINE CARDS -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-bold text-slate-900">Interactive Gestation Timeline & Milestone Guide</h2>
+        <p class="text-sm text-slate-600">Track key physical, nutritional, and veterinary stages throughout the 9-week gestation period.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="timeline-cards-container">
+        <!-- Week 1-3 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+          <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px]">WEEKS 1 – 3 (DAYS 1–21)</span>
+          <h3 class="font-bold text-slate-900 text-sm">Fertilization & Implantation</h3>
+          <p class="text-slate-600 leading-relaxed">Embryos travel down uterine horns and implant into uterine wall around Day 16-18. Minimal behavioral changes. Maintain normal adult diet.</p>
+        </div>
+
+        <!-- Week 4-6 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">WEEKS 4 – 6 (DAYS 22–42)</span>
+          <h3 class="font-bold text-slate-900 text-sm">Organogenesis & Fetal Surge</h3>
+          <p class="text-slate-600 leading-relaxed">Veterinary ultrasound window (Day 21-28). Nipples enlarge and turn pink ("pinking up"). Increase daily caloric intake by 25-30% by Week 6.</p>
+        </div>
+
+        <!-- Week 7-9 -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">WEEKS 7 – 9 (DAYS 43–63+)</span>
+          <h3 class="font-bold text-slate-900 text-sm">Skeleton Calcification & Delivery</h3>
+          <p class="text-slate-600 leading-relaxed">Abdominal X-rays confirm puppy count past Day 45. Introduce whelping/queening box. Monitor rectal temperature twice daily (drops below 99°F before labor).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO DEEP CONTENT -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8 mt-12">
+      <header class="border-b border-slate-200 pb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Veterinary Guide to Canine & Feline Gestation Management</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          From ovulation progesterone testing to nesting temperature drops: everything breeders and pet owners need to know about pregnancy care.
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">1. Determining the True Gestation Start Date</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          While average canine gestation is quoted as 63 days, it can range from 58 to 68 days if measured strictly from the date of mating. Canine sperm can remain viable inside the female reproductive tract for up to 5 to 7 days before fertilization.
+        </p>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Veterinary reproductive specialists measure gestation from the <strong>Luteinizing Hormone (LH) surge</strong> (65 days ± 1 day) or <strong>Ovulation Date</strong> (63 days ± 1 day), identified via quantitative blood progesterone testing (ovulation occurs when serum progesterone reaches 5.0 ng/mL).
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">2. Nutritional Escalation During Pregnancy & Peak Lactation</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Fetal growth remains slow during the first 5 weeks of pregnancy. Do not overfeed during early gestation, as maternal obesity increases the risk of dystocia (difficult labor).
+        </p>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Starting at Week 5 or 6, fetuses experience exponential growth, accounting for 75% of their birth weight. Transition the mother to a highly digestible growth or puppy/kitten food containing high nutrient density:
+        </p>
+        <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-700 space-y-1">
+          <li><strong>Week 6:</strong> Increase total daily intake by 25% above baseline maintenance.</li>
+          <li><strong>Week 8:</strong> Increase intake by 50% above maintenance, split across 3–4 smaller meals.</li>
+          <li><strong>Peak Lactation (3–4 weeks post-birth):</strong> Mother requires 3x to 4x baseline maintenance calories to support milk production.</li>
+        </ul>
+      </section>
+
+      <!-- Whelping / Queening Box Checklist -->
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">3. Whelping & Queening Box Preparation Checklist</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+            <span class="font-bold text-slate-900 text-sm block">Whelping Box Equipment</span>
+            <ul class="space-y-1 text-slate-600">
+              <li>✓ Pig-rails / safety bumpers (prevents mother from crushing pups)</li>
+              <li>✓ Heating pad or infrared lamp (maintained at 85°F - 90°F / 30°C - 32°C for week 1)</li>
+              <li>✓ Clean washable fleece bedding / whelping pads</li>
+            </ul>
+          </div>
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+            <span class="font-bold text-slate-900 text-sm block">Emergency Veterinary Supplies</span>
+            <ul class="space-y-1 text-slate-600">
+              <li>✓ Digital rectal thermometer (for twice-daily temp checks)</li>
+              <li>✓ Sterile umbilical cord clamps & blunt scissors</li>
+              <li>✓ Suction bulb for clearing newborn nasal mucus</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="space-y-4 pt-4 border-t border-slate-200">
+        <h3 class="text-xl font-bold text-slate-900">Pet Pregnancy FAQs</h3>
+        <div class="space-y-3">
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>How do I know labor has started?</span>
+              <span class="text-rose-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              12 to 24 hours before Stage 1 labor begins, the mother's rectal body temperature drops sharply from a normal 101.5°F (38.6°C) down below 99°F (37.2°C). She will become restless, begin nesting in her box, pant, and refuse food.
+            </p>
+          </details>
+
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>When is labor considered an emergency (Dystocia)?</span>
+              <span class="text-rose-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              Contact an emergency veterinarian immediately if: (1) Strong abdominal contractions last >30 minutes without producing a puppy/kitten; (2) More than 2 hours elapse between newborns; (3) Greenish/black discharge appears before the first pup is born; or (4) The mother shows signs of extreme exhaustion or muscle tremors.
+            </p>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Footer Banner AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Responsive Footer Unit</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-sm mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div>© 2026 PetMetricsHub. Educational tool only. Consult a veterinarian.</div>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="dog-calorie-calculator.html" class="hover:text-white">Dog Calorie Calculator</a>
+        <a href="puppy-feeding-calculator.html" class="hover:text-white">Puppy Feeding</a>
+        <a href="cat-age-calculator.html" class="hover:text-white">Cat Age Calculator</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Logic -->
+  <script>
+    let currentSpecies = 'dog';
+
+    function setSpecies(species) {
+      currentSpecies = species;
+      const dogBtn = document.getElementById('species-dog-btn');
+      const catBtn = document.getElementById('species-cat-btn');
+
+      if (species === 'dog') {
+        dogBtn.className = "p-3 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-900 flex items-center justify-center gap-2 transition";
+        catBtn.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 hover:border-rose-400 flex items-center justify-center gap-2 transition";
+      } else {
+        catBtn.className = "p-3 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-900 flex items-center justify-center gap-2 transition";
+        dogBtn.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 hover:border-rose-400 flex items-center justify-center gap-2 transition";
+      }
+
+      calculatePregnancy();
+    }
+
+    function setMatingDateToday() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('mating-date-input').value = today;
+      calculatePregnancy();
+    }
+
+    function calculatePregnancy() {
+      const inputVal = document.getElementById('mating-date-input').value;
+      if (!inputVal) return;
+
+      const matingDate = new Date(inputVal);
+      const today = new Date();
+
+      const gestationDays = currentSpecies === 'dog' ? 63 : 65;
+
+      // Target Due Date = Mating Date + Gestation Days
+      const targetDueDate = new Date(matingDate);
+      targetDueDate.setDate(targetDueDate.getDate() + gestationDays);
+
+      // Early Range = Target - 3 days
+      const minDueDate = new Date(targetDueDate);
+      minDueDate.setDate(minDueDate.getDate() - 3);
+
+      // Late Range = Target + 4 days
+      const maxDueDate = new Date(targetDueDate);
+      maxDueDate.setDate(maxDueDate.getDate() + 4);
+
+      // Milestones
+      const m1Date = new Date(matingDate); m1Date.setDate(m1Date.getDate() + 25); // Ultrasound
+      const m2Date = new Date(matingDate); m2Date.setDate(m2Date.getDate() + 35); // Food increase
+      const m3Date = new Date(matingDate); m3Date.setDate(m3Date.getDate() + 48); // X-Ray
+
+      // Calculate progress days from mating date
+      const diffMs = today - matingDate;
+      const daysElapsed = Math.max(1, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+      const daysRemaining = Math.max(0, gestationDays - daysElapsed);
+      const pct = Math.min(100, Math.max(0, Math.round((daysElapsed / gestationDays) * 100)));
+
+      // Formatting helper
+      const options = { month: 'short', day: 'numeric', year: 'numeric' };
+
+      document.getElementById('out-due-date').textContent = targetDueDate.toLocaleDateString('en-US', options);
+      document.getElementById('out-due-range').innerHTML = `Expected Delivery Window: <span class="text-white font-bold">${minDueDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${maxDueDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>`;
+
+      document.getElementById('out-progress-pct').textContent = `Day ${daysElapsed} of ${gestationDays} (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('out-days-remaining').textContent = `${daysRemaining} Days Remaining`;
+
+      document.getElementById('out-m1-date').textContent = m1Date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      document.getElementById('out-m2-date').textContent = m2Date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      document.getElementById('out-m3-date').textContent = m3Date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function copyPregnancyResults() {
+      const species = currentSpecies === 'dog' ? 'Dog' : 'Cat';
+      const due = document.getElementById('out-due-date').textContent;
+      const range = document.getElementById('out-due-range').textContent;
+      const text = `${species} Pregnancy Due Date via PetMetricsHub:\n- Target Due Date: ${due}\n- ${range}`;
+      navigator.clipboard.writeText(text).then(() => alert('Pregnancy due date timeline copied!'));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Default mating date to 20 days ago so results look active immediately
+      const defaultDate = new Date();
+      defaultDate.setDate(defaultDate.getDate() - 20);
+      document.getElementById('mating-date-input').value = defaultDate.toISOString().split('T')[0];
+      
+      calculatePregnancy();
+
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+      }
+    });
+  </script>
+</body>
+</html>

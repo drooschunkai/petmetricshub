@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetMetricsHub — Precision Pet Calculators & Veterinary Care Guides</title>
+  <meta name="description" content="Science-backed pet calculators for dog calories, puppy feeding schedules, cat age in human years, and dog/cat pregnancy timelines based on AAHA and WSAVA formulas." />
+  <meta name="keywords" content="dog calorie calculator, puppy feeding calculator, cat age calculator, dog pregnancy calculator, cat pregnancy calculator, pet nutrition, pet metrics" />
+  <link rel="canonical" href="https://petmetricshub.com/" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#10b981',
+              dark: '#065f46',
+              light: '#ecfdf5',
+            },
+            secondary: {
+              DEFAULT: '#3b82f6',
+              dark: '#1e40af',
+            },
+            accent: {
+              DEFAULT: '#f59e0b',
+              dark: '#92400e',
+            },
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .adsense-placeholder {
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      margin: 1.5rem 0;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .adsense-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PetMetricsHub",
+    "url": "https://petmetricshub.com/",
+    "description": "Veterinary-backed interactive pet calculators and evidence-based nutrition guides.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://petmetricshub.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-xl shadow-md group-hover:bg-brand-700 transition">
+            🐾
+          </div>
+          <div>
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">PetMetrics<span class="text-brand-600">Hub</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Vet-Approved Calculators</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-700">
+          <a href="index.html" class="bg-emerald-50 text-emerald-800 font-bold px-3 py-1.5 rounded-lg border-b-2 border-emerald-600 transition">Home</a>
+          <a href="dog-calorie-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Dog Calorie Calculator</a>
+          <a href="puppy-feeding-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Puppy Feeding</a>
+          <a href="cat-age-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Cat Age Calculator</a>
+          <a href="pregnancy-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Pregnancy Due Date</a>
+        </nav>
+
+        <!-- CTA Button -->
+        <div class="hidden sm:block">
+          <a href="dog-calorie-calculator.html" class="inline-flex items-center gap-2 bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-brand-700 transition shadow-sm">
+            <span>Calculate Food Intake</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+      <a href="index.html" class="block py-2 px-3 rounded-md bg-brand-50 text-brand-700 font-semibold">Home</a>
+      <a href="dog-calorie-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Dog Calorie Calculator</a>
+      <a href="puppy-feeding-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Puppy Feeding Calculator</a>
+      <a href="cat-age-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Cat Age Calculator</a>
+      <a href="pregnancy-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Dog & Cat Pregnancy Calculator</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-brand-50 via-white to-slate-50 border-b border-slate-200 py-12 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 mb-4">
+        ✨ WSAVA & AAHA Veterinary Standard Formulas
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
+        Precision Pet Calculators & Science-Backed Nutrition Guides
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Calculate exact daily calories, food portion sizes in cups or grams, growth stages, human age equivalents, and pregnancy due dates for your dogs and cats.
+      </p>
+
+      <!-- Quick Interactive Selector -->
+      <div class="mt-8 max-w-3xl mx-auto bg-white p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-200 text-left">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select a Calculator Tool to Begin</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <a href="dog-calorie-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
+            <span class="text-2xl">🐶</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Dog Calories</div>
+              <div class="text-xs text-slate-500">Portions & Energy</div>
+            </div>
+          </a>
+          <a href="puppy-feeding-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
+            <span class="text-2xl">🦴</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Puppy Feeding</div>
+              <div class="text-xs text-slate-500">Growth & Meals</div>
+            </div>
+          </a>
+          <a href="cat-age-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
+            <span class="text-2xl">🐱</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Cat Age in Human</div>
+              <div class="text-xs text-slate-500">Years & Life Stage</div>
+            </div>
+          </a>
+          <a href="pregnancy-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
+            <span class="text-2xl">❤️</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Pregnancy Due</div>
+              <div class="text-xs text-slate-500">Gestation Timeline</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Banner AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Responsive Leaderboard Banner</div>
+    </div>
+  </div>
+
+  <!-- Core Calculator Hubs Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 flex-grow">
+
+    <!-- Dog Hub Section -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span>🐶</span> Dog Health & Nutrition Calculators
+          </h2>
+          <p class="text-sm text-slate-600">Calculate exact metabolic energy requirements and food portions for adult dogs and growing puppies.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Dog Calorie Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">Adult Dogs</span>
+              <span class="text-xs font-semibold text-slate-400">Formula: RER = 70 × (kg)^0.75</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Adult Dog Calorie & Portion Calculator</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Determine exact daily energy requirements (kcal/day) based on body weight, neutered status, activity level, and target weight goals. Automatically calculates daily cups and grams of kibble or canned food.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Lbs / Kg & Cups / Grams dual unit converter</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Neutered, Intact, Weight Loss, and Active multipliers</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Customizable kibble caloric density (kcal/cup)</li>
+            </ul>
+          </div>
+          <a href="dog-calorie-calculator.html" class="w-full text-center bg-slate-900 text-white font-semibold py-2.5 rounded-xl hover:bg-brand-600 transition shadow-sm text-sm">
+            Open Dog Calorie Calculator →
+          </a>
+        </div>
+
+        <!-- Puppy Feeding Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800">Puppy Growth</span>
+              <span class="text-xs font-semibold text-slate-400">Growth Multiplier: 2.0x – 3.0x</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Puppy Feeding & Meal Schedule Calculator</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Puppies require elevated calories to support rapid skeletal and muscle growth. Calculate age-adjusted calories, meal frequencies (3–4 meals/day), and portion sizes tailored for Toy, Medium, Large, and Giant breeds.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Breed-size specific growth multiplier scaling</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Recommended meal frequency guidelines</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Large breed orthopedic risk prevention tips</li>
+            </ul>
+          </div>
+          <a href="puppy-feeding-calculator.html" class="w-full text-center bg-slate-900 text-white font-semibold py-2.5 rounded-xl hover:bg-brand-600 transition shadow-sm text-sm">
+            Open Puppy Feeding Calculator →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- In-Content AdSense Placeholder -->
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">300 x 250 / Native Content Recommendation Unit</div>
+    </div>
+
+    <!-- Cat Hub & Tools Section -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span>🐱</span> Cat & Life Stage Tools
+          </h2>
+          <p class="text-sm text-slate-600">Accurate feline age conversion and species-specific gestation calculators.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cat Age Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800">Feline Longevity</span>
+              <span class="text-xs font-semibold text-slate-400">Science-Based Aging Curve</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Cat Age to Human Years Calculator</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Ditch the outdated "7 human years" myth. Convert your cat's exact age in years and months into human equivalent years based on true feline biological maturation phases (Kitten, Junior, Prime, Senior, Super Senior).
+            </p>
+            <ul class="text-xs text-slate-500 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Accurate Year 1 (15 yrs) & Year 2 (24 yrs) curve</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Life stage health indicators & vet checkup schedules</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Senior cat wellness & hydration recommendations</li>
+            </ul>
+          </div>
+          <a href="cat-age-calculator.html" class="w-full text-center bg-slate-900 text-white font-semibold py-2.5 rounded-xl hover:bg-brand-600 transition shadow-sm text-sm">
+            Calculate Cat Age →
+          </a>
+        </div>
+
+        <!-- Pregnancy Due Date Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-rose-800">Reproduction & Gestation</span>
+              <span class="text-xs font-semibold text-slate-400">Dogs: 63 Days | Cats: 65 Days</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Dog & Cat Pregnancy Gestation Calculator</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Enter the mating or ovulation date to calculate estimated due dates and access an interactive week-by-week gestation milestone timeline covering ultrasound windows, x-ray count days, and whelping/queening preparation.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Canine and Feline species selector</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Interactive timeline with critical vet milestones</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Whelping/Queening box preparation checklist</li>
+            </ul>
+          </div>
+          <a href="pregnancy-calculator.html" class="w-full text-center bg-slate-900 text-white font-semibold py-2.5 rounded-xl hover:bg-brand-600 transition shadow-sm text-sm">
+            Calculate Due Date →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO Content Section: Deep Educational Content -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm mt-12 space-y-8">
+      <header class="border-b border-slate-200 pb-6">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Understanding Veterinary Mathematics & Pet Caloric Formulas</h1>
+        <p class="text-sm text-slate-600 mt-2">
+          An authoritative guide to Resting Energy Requirement (RER), Daily Energy Requirement (DER/MER), feline biological age curves, and reproductive gestation timing.
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">1. How Resting Energy Requirement (RER) is Calculated</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Veterinary nutrition relies on the metabolic body size formula recommended by the World Small Animal Veterinary Association (WSAVA) and the American Animal Hospital Association (AAHA). Metabolism does not scale linearly with body weight; a 100-lb dog does not require ten times the energy of a 10-lb dog. Instead, metabolism scales according to metabolic body weight ($W^{0.75}$).
+        </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm font-mono text-slate-800">
+          <strong>Resting Energy Requirement (RER) Formula:</strong><br />
+          RER (kcal/day) = 70 × (Body Weight in Kilograms)<sup>0.75</sup>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          RER represents the energy burned by an animal at complete rest in a thermo-neutral environment—the baseline energy required to maintain brain, heart, respiration, and vital organ function.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">2. Maintenance Energy Requirement (MER) Multipliers</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          To convert RER into an actionable Daily Energy Requirement (DER or MER), veterinarians apply multipliers that account for neuter status, physiological state, activity level, and growth phase:
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200">
+            <thead>
+              <tr class="bg-slate-100 text-slate-900 font-bold">
+                <th class="p-3 border border-slate-200">Physiological Status</th>
+                <th class="p-3 border border-slate-200">Dog RER Multiplier</th>
+                <th class="p-3 border border-slate-200">Cat RER Multiplier</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Neutered Adult</td>
+                <td class="p-3 border border-slate-200">1.6 × RER</td>
+                <td class="p-3 border border-slate-200">1.2 × RER</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Intact Adult</td>
+                <td class="p-3 border border-slate-200">1.8 × RER</td>
+                <td class="p-3 border border-slate-200">1.4 × RER</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Weight Loss Goal</td>
+                <td class="p-3 border border-slate-200">1.0 × RER</td>
+                <td class="p-3 border border-slate-200">0.8 × RER</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">Puppy / Kitten (&lt; 4 mos)</td>
+                <td class="p-3 border border-slate-200">3.0 × RER</td>
+                <td class="p-3 border border-slate-200">2.5 × RER</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">High Activity / Working</td>
+                <td class="p-3 border border-slate-200">2.0 – 3.0 × RER</td>
+                <td class="p-3 border border-slate-200">1.6 × RER</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">3. Converting Kilocalories to Daily Food Portions</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Knowing daily caloric needs is useful, but pet parents feed cups or grams, not abstract kilocalories. Every pet food package lists caloric density in kcal/cup or kcal/kg on its Guaranteed Analysis label.
+        </p>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          For example, if a neutered 30-lb dog requires 650 kcal/day, and your dry kibble contains 380 kcal/cup:
+        </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm font-mono text-slate-800">
+          Daily Portion = 650 kcal ÷ 380 kcal/cup = 1.71 cups/day (approx 0.85 cups per meal for 2 meals/day)
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="space-y-4 pt-4 border-t border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h2>
+        <div class="space-y-3" id="faq-accordion">
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>Why shouldn't I use the feeding table on the back of my dog food bag?</span>
+              <span class="text-brand-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              Pet food bag guidelines are intentionally broad and frequently overestimate portion sizes by 20% to 30% because they assume an intact, highly active dog. Using individual RER/MER calculators prevents inadvertent weight gain and obesity.
+            </p>
+          </details>
+
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>How accurate is the cat age to human years calculation?</span>
+              <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>How accurate is the cat age to human years calculation?</span>
+              <span class="text-brand-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              Our calculator uses the official American Association of Feline Practitioners (AAFP) age matrix. Cats mature rapidly during their first two years (reaching roughly 24 human years), after which each biological year equals approximately 4 human years.
+            </p>
+          </details>
+
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>How long are dogs and cats pregnant?</span>
+              <span class="text-brand-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              Dogs have an average gestation period of 63 days (range 58–68 days), while cats average 65 days (range 61–72 days). Knowing the exact mating date allows our pregnancy calculator to map critical diagnostic milestones like ultrasound detection and food intake escalation.
+            </p>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Footer Banner AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Footer Responsive Banner</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-white font-bold text-lg">
+            <span>🐾</span> PetMetricsHub
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Free, science-backed veterinary calculators designed to support responsible pet owners, breeders, and animal shelter teams.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Calculators</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="dog-calorie-calculator.html" class="hover:text-white transition">Dog Calorie Calculator</a></li>
+            <li><a href="puppy-feeding-calculator.html" class="hover:text-white transition">Puppy Feeding Schedule</a></li>
+            <li><a href="cat-age-calculator.html" class="hover:text-white transition">Cat Age in Human Years</a></li>
+            <li><a href="pregnancy-calculator.html" class="hover:text-white transition">Dog & Cat Gestation Calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Resources</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html#faq-accordion" class="hover:text-white transition">Veterinary Mathematics</a></li>
+            <li><a href="dog-calorie-calculator.html#bcs-guide" class="hover:text-white transition">Body Condition Score (BCS)</a></li>
+            <li><a href="puppy-feeding-calculator.html#feeding-schedule" class="hover:text-white transition">Puppy Meal Frequency</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Veterinary Disclaimer</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            The calculators on PetMetricsHub are provided for informational and educational purposes only. They are based on standard AAHA and WSAVA formulas but do not constitute medical or veterinary advice. Always consult a licensed veterinarian before making dietary changes.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+        <div>© 2026 PetMetricsHub. All rights reserved.</div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-300">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-300">Terms of Service</a>
+          <a href="#" class="hover:text-slate-300">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puppy Feeding Calculator & Daily Portion Schedule — PetMetricsHub</title>
+  <meta name="description" content="Calculate exact daily calories, food portions (cups/grams), and recommended meal frequency for puppies by age and breed size. Free veterinary growth calculator." />
+  <meta name="keywords" content="puppy feeding calculator, how much to feed a puppy, puppy calorie calculator, puppy feeding schedule, puppy food portion by weight and age" />
+  <link rel="canonical" href="https://petmetricshub.com/puppy-feeding-calculator.html" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#10b981',
+              dark: '#065f46',
+              light: '#ecfdf5',
+            },
+            secondary: {
+              DEFAULT: '#3b82f6',
+              dark: '#1e40af',
+            },
+            accent: {
+              DEFAULT: '#f59e0b',
+              dark: '#92400e',
+            },
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .adsense-placeholder {
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      margin: 1.5rem 0;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .adsense-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+
+  <!-- Schema.org SoftwareApplication / FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Puppy Feeding & Meal Schedule Calculator",
+    "operatingSystem": "All",
+    "applicationCategory": "HealthApplication",
+    "description": "Calculates age and breed-adjusted caloric requirements and meal frequencies for growing puppies."
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl shadow-md">
+            🦴
+          </div>
+          <div>
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">PetMetrics<span class="text-brand-600">Hub</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-amber-600">Puppy Growth Calculator</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+          <a href="dog-calorie-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Dog Calorie Calculator</a>
+          <a href="puppy-feeding-calculator.html" class="bg-emerald-50 text-emerald-800 font-bold px-3 py-1.5 rounded-lg border-b-2 border-emerald-600 transition">Puppy Feeding</a>
+          <a href="cat-age-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Cat Age Calculator</a>
+          <a href="pregnancy-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Pregnancy Due Date</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Home</a>
+      <a href="dog-calorie-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Dog Calorie Calculator</a>
+      <a href="puppy-feeding-calculator.html" class="block py-2 px-3 rounded-md bg-amber-50 text-amber-800 font-semibold">Puppy Feeding Calculator</a>
+      <a href="cat-age-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Cat Age Calculator</a>
+      <a href="pregnancy-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Pregnancy Calculator</a>
+    </div>
+  </header>
+
+  <!-- Top AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Responsive Banner</div>
+    </div>
+  </div>
+
+  <!-- Main Calculator Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow space-y-10">
+
+    <!-- Title Header -->
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 uppercase tracking-wider">
+        Growth Stage Calculator
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight">
+        Puppy Feeding & Meal Schedule Calculator
+      </h1>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base">
+        Puppies require up to 3x more calories per pound than adult dogs to support skeletal development. Calculate exact portions and daily meal frequencies.
+      </p>
+    </div>
+
+    <!-- CALCULATOR WIDGET -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Form Inputs Column (7 Cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-md space-y-6">
+
+        <!-- Unit & Current Weight -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="block text-sm font-bold text-slate-900">1. Puppy's Current Weight</label>
+            <div class="inline-flex bg-slate-100 rounded-lg p-1 text-xs font-semibold">
+              <button id="unit-lbs" class="px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition" onclick="setWeightUnit('lbs')">Pounds (lbs)</button>
+              <button id="unit-kg" class="px-3 py-1 rounded-md text-slate-500 hover:text-slate-900 transition" onclick="setWeightUnit('kg')">Kilograms (kg)</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <input type="number" id="puppy-weight-input" min="0.5" max="150" value="12" step="0.5"
+                   class="w-32 text-2xl font-black text-slate-900 border-2 border-slate-200 rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-none"
+                   oninput="calculatePuppyFeeding()" />
+            <div class="flex-grow">
+              <input type="range" id="puppy-weight-slider" min="1" max="100" value="12" step="0.5"
+                     class="w-full accent-amber-500 cursor-pointer"
+                     oninput="syncWeightFromSlider(this.value)" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-mono">
+                <span>1 <span class="unit-label">lbs</span></span>
+                <span>50 <span class="unit-label">lbs</span></span>
+                <span>100 <span class="unit-label">lbs</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age in Months -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">2. Puppy's Current Age</label>
+          <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+            <label class="border-2 border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:border-amber-500 transition flex flex-col items-center gap-1 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+              <input type="radio" name="puppy-age" value="3.0" checked class="sr-only" onchange="calculatePuppyFeeding()" />
+              <span class="text-base font-bold text-slate-900">Under 4 Months</span>
+              <span class="text-[10px] text-amber-700 font-normal">3.0x RER (Rapid Growth)</span>
+            </label>
+            <label class="border-2 border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:border-amber-500 transition flex flex-col items-center gap-1 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+              <input type="radio" name="puppy-age" value="2.0" class="sr-only" onchange="calculatePuppyFeeding()" />
+              <span class="text-base font-bold text-slate-900">4 to 12 Months</span>
+              <span class="text-[10px] text-amber-700 font-normal">2.0x RER (Sustained Growth)</span>
+            </label>
+            <label class="border-2 border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:border-amber-500 transition flex flex-col items-center gap-1 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+              <input type="radio" name="puppy-age" value="1.5" class="sr-only" onchange="calculatePuppyFeeding()" />
+              <span class="text-base font-bold text-slate-900">12 to 24 Months</span>
+              <span class="text-[10px] text-amber-700 font-normal">1.5x RER (Giant Breeds)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Breed Size Category -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">3. Expected Adult Breed Size</label>
+          <select id="breed-size-select" class="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-amber-500 focus:outline-none" onchange="calculatePuppyFeeding()">
+            <option value="toy">Toy Breed (&lt;12 lbs adult weight - e.g. Yorkie, Chihuahua)</option>
+            <option value="small" selected>Small Breed (12 - 25 lbs adult weight - e.g. Frenchie, Beagle)</option>
+            <option value="medium">Medium Breed (25 - 50 lbs adult weight - e.g. Aussie, Border Collie)</option>
+            <option value="large">Large Breed (50 - 90 lbs adult weight - e.g. Labrador, Golden Retriever)</option>
+            <option value="giant">Giant Breed (90+ lbs adult weight - e.g. Great Dane, Mastiff)</option>
+          </select>
+        </div>
+
+        <!-- Food Caloric Density -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block text-sm font-bold text-slate-900">4. Puppy Food Caloric Density (kcal/cup)</label>
+            <span class="text-xs text-slate-500">Check food bag label</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input type="number" id="puppy-kcal-per-cup" min="100" max="800" value="420" step="10"
+                   class="w-28 text-lg font-bold text-slate-900 border-2 border-slate-200 rounded-xl px-3 py-2 focus:border-amber-500 focus:outline-none"
+                   oninput="calculatePuppyFeeding()" />
+            
+            <div class="flex gap-2 text-xs flex-wrap">
+              <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium transition" onclick="setKcalPreset(400)">Standard Puppy (400)</button>
+              <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium transition" onclick="setKcalPreset(440)">Large Breed Puppy (440)</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Results Display Column (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Puppy Target Feeding Results</span>
+
+          <div class="mt-4 mb-6">
+            <div class="text-4xl sm:text-5xl font-black tracking-tight text-white" id="out-puppy-calories">
+              642 <span class="text-lg font-bold text-amber-400">kcal/day</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1" id="out-puppy-growth-tag">
+              Growth Multiplier: <span class="text-amber-300 font-bold">3.0x RER</span> (Elevated Growth)
+            </p>
+          </div>
+
+          <!-- Portion Sizes Card -->
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/60 space-y-3">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-300 uppercase tracking-wider border-b border-slate-700 pb-2">
+              <span>Daily Food Intake</span>
+              <div class="inline-flex bg-slate-900 rounded p-0.5 text-[10px]">
+                <button id="portion-cups-btn" class="px-2 py-0.5 rounded bg-amber-500 text-white font-bold" onclick="setPortionUnit('cups')">Cups</button>
+                <button id="portion-grams-btn" class="px-2 py-0.5 rounded text-slate-400 hover:text-white" onclick="setPortionUnit('grams')">Grams</button>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-baseline">
+              <span class="text-sm font-semibold text-slate-300">Total Serving:</span>
+              <span class="text-2xl font-extrabold text-amber-400" id="out-puppy-portion">1.53 cups/day</span>
+            </div>
+
+            <!-- Recommended Meal Frequency -->
+            <div class="p-3 bg-slate-900/80 rounded-lg text-xs space-y-1.5 border border-slate-700">
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400 font-medium">Recommended Frequency:</span>
+                <span class="font-bold text-amber-300" id="out-meal-freq">4 Meals / Day</span>
+              </div>
+              <div class="flex justify-between items-center text-[11px] pt-1 border-t border-slate-800">
+                <span class="text-slate-400">Per Meal Portion:</span>
+                <span class="font-bold text-slate-200" id="out-per-meal">0.38 cups / meal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Large Breed Orthopedic Warning (Dynamic) -->
+          <div id="large-breed-warning" class="mt-4 p-3 bg-amber-950/50 border border-amber-800/50 rounded-xl text-xs text-amber-200 flex gap-2.5 items-start">
+            <span class="text-base">⚠️</span>
+            <div>
+              <strong>Large/Giant Breed Growth Tip:</strong> Never overfeed large breed puppies to speed up growth. Rapid weight gain increases risk of Hip Dysplasia and Osteochondritis.
+            </div>
+          </div>
+
+          <!-- Copy / Print -->
+          <div class="mt-6 flex gap-2">
+            <button onclick="copyPuppyResults()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-xs font-bold py-2.5 rounded-lg border border-slate-700 transition flex items-center justify-center gap-1.5">
+              <span>📋</span> Copy Puppy Schedule
+            </button>
+            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-xs font-bold px-3 py-2.5 rounded-lg border border-slate-700 transition">
+              🖨️
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar AdSense Placeholder -->
+        <div class="adsense-placeholder">
+          <span class="adsense-label">ADVERTISEMENT</span>
+          <div class="text-xs text-slate-400 font-mono">300 x 250 — Sidebar Ad Container</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEO CONTENT -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8 mt-12">
+      <header class="border-b border-slate-200 pb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Complete Guide to Puppy Feeding & Growth Nutritional Schedules</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          From weaning to skeletal maturity: How to calculate puppy energy demands, establish meal schedules, and prevent growth-related skeletal disorders.
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">1. Why Puppies Need Elevated Caloric Multipliers</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          During the first 16 weeks of life, a puppy experiences their most exponential growth phase. Energy is consumed not only for basic basal metabolism and voluntary activity, but primarily for bone elongation, muscle tissue deposition, and immune system maturation.
+        </p>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm font-mono text-slate-800">
+          Puppy RER Growth Equation:<br />
+          Daily Calories = [70 × (Weight in kg)<sup>0.75</sup>] × Growth Factor (2.0x to 3.0x)
+        </div>
+      </section>
+
+      <!-- Feeding Schedule Table -->
+      <section id="feeding-schedule" class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">2. Recommended Puppy Meal Frequencies by Age</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Puppies have smaller stomach capacities and lower blood sugar glycogen storage than adult dogs. Spreading their daily food allowance over multiple meals prevents hypoglycemia and digestive upset:
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200">
+            <thead>
+              <tr class="bg-slate-100 text-slate-900 font-bold">
+                <th class="p-3 border border-slate-200">Puppy Age</th>
+                <th class="p-3 border border-slate-200">Meals Per Day</th>
+                <th class="p-3 border border-slate-200">Growth Phase Focus</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">6 to 12 Weeks</td>
+                <td class="p-3 border border-slate-200 font-bold text-amber-700">4 Meals / Day</td>
+                <td class="p-3 border border-slate-200">Weaning & rapid muscle formation</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">3 to 6 Months</td>
+                <td class="p-3 border border-slate-200 font-bold text-amber-700">3 Meals / Day</td>
+                <td class="p-3 border border-slate-200">Teething & skeletal elongation</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">6 to 12 Months</td>
+                <td class="p-3 border border-slate-200 font-bold text-amber-700">2 Meals / Day</td>
+                <td class="p-3 border border-slate-200">Approaching adult stature (Small/Med)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold border border-slate-200">12 to 24 Months</td>
+                <td class="p-3 border border-slate-200 font-bold text-amber-700">2 Meals / Day</td>
+                <td class="p-3 border border-slate-200">Chest filling & late growth (Large/Giant)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Large Breed Puppy Special Instructions -->
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">3. Large & Giant Breed Puppy Nutrition: Preventing Skeletal Disease</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Large breed puppies (expected adult weight > 50 lbs) require strict dietary management. Overfeeding calories or providing excessive calcium (above 1.5% dry matter basis) causes rapid weight gain before the skeleton can support the body mass, leading to developmental orthopedic diseases (DOD) such as:
+        </p>
+        <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-700 space-y-1.5">
+          <li><strong>Canine Hip Dysplasia (CHD):</strong> Malformation of the hip ball-and-socket joint.</li>
+          <li><strong>Osteochondritis Dissecans (OCD):</strong> Cartilage flap separation in shoulders and knees.</li>
+          <li><strong>Panosteitis:</strong> Painful bone tissue inflammation during rapid growth spurts.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="space-y-4 pt-4 border-t border-slate-200">
+        <h3 class="text-xl font-bold text-slate-900">Puppy Feeding FAQs</h3>
+        <div class="space-y-3">
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>When should I switch my puppy from puppy food to adult food?</span>
+              <span class="text-amber-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              Small and medium breed puppies can transition to adult kibble around 10 to 12 months of age. Large and giant breeds should remain on a specialized large breed puppy formula until 18 to 24 months to ensure controlled cartilage and bone mineral deposition.
+            </p>
+          </details>
+
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm group">
+            <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+              <span>What if my puppy leaves food in their bowl?</span>
+              <span class="text-amber-600 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="mt-2 text-slate-600 leading-relaxed">
+              If a puppy leaves food for more than 15-20 minutes, pick up the bowl. Free-feeding leads to picky eating and makes it difficult to monitor subtle appetite changes that signal illness. Adjust the calculated portion if your puppy consistently leaves food while maintaining an ideal body condition score.
+            </p>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Footer Banner AdSense Placeholder -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="adsense-placeholder">
+      <span class="adsense-label">ADVERTISEMENT</span>
+      <div class="text-xs text-slate-400 font-mono">728 x 90 — Responsive Footer Unit</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-sm mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div>© 2026 PetMetricsHub. Educational tool only. Consult a licensed veterinarian.</div>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="dog-calorie-calculator.html" class="hover:text-white">Dog Calorie Calculator</a>
+        <a href="cat-age-calculator.html" class="hover:text-white">Cat Age Calculator</a>
+        <a href="pregnancy-calculator.html" class="hover:text-white">Pregnancy Due Date</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Logic -->
+  <script>
+    let currentWeightUnit = 'lbs';
+    let currentPortionUnit = 'cups';
+
+    function setWeightUnit(unit) {
+      if (currentWeightUnit === unit) return;
+      const input = document.getElementById('puppy-weight-input');
+      const slider = document.getElementById('puppy-weight-slider');
+      let weight = parseFloat(input.value) || 12;
+
+      if (unit === 'kg') {
+        weight = Math.round((weight / 2.20462) * 10) / 10;
+        document.getElementById('unit-lbs').className = "px-3 py-1 rounded-md text-slate-500 hover:text-slate-900 transition";
+        document.getElementById('unit-kg').className = "px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition";
+        slider.min = "0.5";
+        slider.max = "45";
+      } else {
+        weight = Math.round(weight * 2.20462);
+        document.getElementById('unit-kg').className = "px-3 py-1 rounded-md text-slate-500 hover:text-slate-900 transition";
+        document.getElementById('unit-lbs').className = "px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition";
+        slider.min = "1";
+        slider.max = "100";
+      }
+
+      currentWeightUnit = unit;
+      input.value = weight;
+      slider.value = weight;
+      document.querySelectorAll('.unit-label').forEach(el => el.textContent = unit);
+      calculatePuppyFeeding();
+    }
+
+    function syncWeightFromSlider(val) {
+      document.getElementById('puppy-weight-input').value = val;
+      calculatePuppyFeeding();
+    }
+
+    function setKcalPreset(kcal) {
+      document.getElementById('puppy-kcal-per-cup').value = kcal;
+      calculatePuppyFeeding();
+    }
+
+    function setPortionUnit(unit) {
+      currentPortionUnit = unit;
+      if (unit === 'cups') {
+        document.getElementById('portion-cups-btn').className = "px-2 py-0.5 rounded bg-amber-500 text-white font-bold";
+        document.getElementById('portion-grams-btn').className = "px-2 py-0.5 rounded text-slate-400 hover:text-white";
+      } else {
+        document.getElementById('portion-grams-btn').className = "px-2 py-0.5 rounded bg-amber-500 text-white font-bold";
+        document.getElementById('portion-cups-btn').className = "px-2 py-0.5 rounded text-slate-400 hover:text-white";
+      }
+      calculatePuppyFeeding();
+    }
+
+    function calculatePuppyFeeding() {
+      const weightVal = parseFloat(document.getElementById('puppy-weight-input').value) || 0;
+      
+      let growthMultiplier = 3.0;
+      const ageRadios = document.getElementsByName('puppy-age');
+      for (const radio of ageRadios) {
+        if (radio.checked) {
+          growthMultiplier = parseFloat(radio.value);
+          break;
+        }
+      }
+
+      const breedSize = document.getElementById('breed-size-select').value;
+      const kcalPerCup = parseFloat(document.getElementById('puppy-kcal-per-cup').value) || 420;
+
+      const weightKg = currentWeightUnit === 'lbs' ? weightVal / 2.20462 : weightVal;
+      if (weightKg <= 0) return;
+
+      // Base RER
+      const rer = 70 * Math.pow(weightKg, 0.75);
+
+      // Total Daily Calories
+      const totalCalories = Math.round(rer * growthMultiplier);
+      const dailyCups = totalCalories / kcalPerCup;
+      const dailyGrams = Math.round(dailyCups * 120);
+
+      // Meal Frequency determination
+      let freqText = "4 Meals / Day";
+      let mealsCount = 4;
+      if (growthMultiplier === 3.0) {
+        freqText = "4 Meals / Day (6-16 weeks)";
+        mealsCount = 4;
+      } else if (growthMultiplier === 2.0) {
+        freqText = "3 Meals / Day (4-6 months)";
+        mealsCount = 3;
+      } else {
+        freqText = "2 Meals / Day (6+ months)";
+        mealsCount = 2;
+      }
+
+      // Large breed warning box display toggle
+      const warningBox = document.getElementById('large-breed-warning');
+      if (breedSize === 'large' || breedSize === 'giant') {
+        warningBox.classList.remove('hidden');
+      } else {
+        warningBox.classList.add('hidden');
+      }
+
+      // Update UI Outputs
+      document.getElementById('out-puppy-calories').innerHTML = `${totalCalories} <span class="text-lg font-bold text-amber-400">kcal/day</span>`;
+      document.getElementById('out-puppy-growth-tag').innerHTML = `Growth Factor: <span class="text-amber-300 font-bold">${growthMultiplier}x RER</span>`;
+
+      if (currentPortionUnit === 'cups') {
+        document.getElementById('out-puppy-portion').textContent = `${dailyCups.toFixed(2)} cups/day`;
+        document.getElementById('out-per-meal').textContent = `${(dailyCups / mealsCount).toFixed(2)} cups / meal`;
+      } else {
+        document.getElementById('out-puppy-portion').textContent = `${dailyGrams} g/day`;
+        document.getElementById('out-per-meal').textContent = `${Math.round(dailyGrams / mealsCount)} g / meal`;
+      }
+
+      document.getElementById('out-meal-freq').textContent = freqText;
+    }
+
+    function copyPuppyResults() {
+      const cal = document.getElementById('out-puppy-calories').textContent;
+      const portion = document.getElementById('out-puppy-portion').textContent;
+      const freq = document.getElementById('out-meal-freq').textContent;
+      const text = `Puppy Feeding Schedule via PetMetricsHub:\n- Daily Calories: ${cal}\n- Portion Size: ${portion}\n- Frequency: ${freq}`;
+      navigator.clipboard.writeText(text).then(() => alert('Puppy feeding plan copied to clipboard!'));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      calculatePuppyFeeding();
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+      }
+    });
+  </script>
+</body>
+</html>
