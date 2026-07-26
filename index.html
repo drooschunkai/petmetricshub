@@ -110,6 +110,7 @@
           <a href="puppy-feeding-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Puppy Feeding</a>
           <a href="cat-age-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Cat Age Calculator</a>
           <a href="pregnancy-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Pregnancy Due Date</a>
+          <a href="breeding-finder.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Breeding Finder</a>
         </nav>
 
         <!-- CTA Button -->
@@ -134,53 +135,116 @@
       <a href="puppy-feeding-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Puppy Feeding Calculator</a>
       <a href="cat-age-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Cat Age Calculator</a>
       <a href="pregnancy-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Dog & Cat Pregnancy Calculator</a>
+      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Breeding Finder & Heat Cycle</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-b from-brand-50 via-white to-slate-50 border-b border-slate-200 py-12 md:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 mb-4">
-        ✨ WSAVA & AAHA Veterinary Standard Formulas
-      </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
-        Precision Pet Calculators & Science-Backed Nutrition Guides
-      </h1>
-      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-        Calculate exact daily calories, food portion sizes in cups or grams, growth stages, human age equivalents, and pregnancy due dates for your dogs and cats.
-      </p>
+  <!-- Hero & Site Overview Landing Banner -->
+  <section class="bg-gradient-to-b from-brand-50 via-white to-slate-50 border-b border-slate-200 py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Hero Text & Quick Action -->
+        <div class="lg:col-span-7 text-left space-y-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+            ✨ Veterinary Approved • WSAVA & AAHA Pet Calculators
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Expert Pet Health & <span class="text-brand-600">Nutrition Calculators</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Quick, reliable calculations for dog calories, puppy feeding portions, cat age conversion, and pregnancy timelines. Simple to navigate, fast to load, and completely free.
+          </p>
 
-      <!-- Quick Interactive Selector -->
-      <div class="mt-8 max-w-3xl mx-auto bg-white p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-200 text-left">
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select a Calculator Tool to Begin</label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <a href="dog-calorie-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
-            <span class="text-2xl">🐶</span>
-            <div>
-              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Dog Calories</div>
-              <div class="text-xs text-slate-500">Portions & Energy</div>
+          <!-- Easy Navigation Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="dog-calorie-calculator.html" class="inline-flex items-center gap-2 bg-brand-600 text-white font-semibold px-4 py-2.5 rounded-xl hover:bg-brand-700 transition shadow-md text-sm">
+              <span>🐶 Dog Calorie</span>
+            </a>
+            <a href="puppy-feeding-calculator.html" class="inline-flex items-center gap-2 bg-slate-900 text-white font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-800 transition shadow-md text-sm">
+              <span>🦴 Puppy Feeding</span>
+            </a>
+            <a href="cat-age-calculator.html" class="inline-flex items-center gap-2 bg-indigo-600 text-white font-semibold px-4 py-2.5 rounded-xl hover:bg-indigo-700 transition shadow-md text-sm">
+              <span>🐱 Cat Age</span>
+            </a>
+            <a href="pregnancy-calculator.html" class="inline-flex items-center gap-2 bg-rose-600 text-white font-semibold px-4 py-2.5 rounded-xl hover:bg-rose-700 transition shadow-md text-sm">
+              <span>❤️ Pregnancy Due</span>
+            </a>
+            <a href="breeding-finder.html" class="inline-flex items-center gap-2 bg-purple-600 text-white font-semibold px-4 py-2.5 rounded-xl hover:bg-purple-700 transition shadow-md text-sm">
+              <span>🧬 Breeding Finder</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Banner Image: Cute Dog & Cat Mixed Image -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100 group">
+            <img 
+              src="/src/assets/images/pets_hero_banner_1785007425245.jpg" 
+              alt="Cute dog and cat puppies together" 
+              referrerPolicy="no-referrer"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-64 sm:h-80 lg:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent p-4 text-white">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">🐾 PetMetricsHub</p>
+              <p class="text-sm font-medium">Smart calculations for your beloved dogs & cats</p>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Easy Site Overview Navigation Grid -->
+      <div class="mt-10 pt-8 border-t border-slate-200">
+        <div class="text-center mb-6">
+          <h2 class="text-xl font-bold text-slate-900">Site Overview — Select Your Tool</h2>
+          <p class="text-xs text-slate-500">Click any calculator below for instant vet-approved pet metric results</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <a href="dog-calorie-calculator.html" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-brand-500 hover:shadow-lg transition flex flex-col items-start gap-3 group">
+            <div class="w-12 h-12 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">🐶</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm group-hover:text-brand-600">Dog Calorie Calculator</h3>
+              <p class="text-xs text-slate-500 mt-1">Calculate exact daily kcal & cup portion sizes</p>
+            </div>
+            <span class="text-xs font-semibold text-brand-600 group-hover:translate-x-1 transition flex items-center gap-1 mt-auto">Calculate Now →</span>
           </a>
-          <a href="puppy-feeding-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
-            <span class="text-2xl">🦴</span>
+
+          <a href="puppy-feeding-calculator.html" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-500 hover:shadow-lg transition flex flex-col items-start gap-3 group">
+            <div class="w-12 h-12 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">🦴</div>
             <div>
-              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Puppy Feeding</div>
-              <div class="text-xs text-slate-500">Growth & Meals</div>
+              <h3 class="font-bold text-slate-900 text-sm group-hover:text-amber-600">Puppy Feeding Guide</h3>
+              <p class="text-xs text-slate-500 mt-1">Growth calories & meal schedules by breed size</p>
             </div>
+            <span class="text-xs font-semibold text-amber-600 group-hover:translate-x-1 transition flex items-center gap-1 mt-auto">Calculate Now →</span>
           </a>
-          <a href="cat-age-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
-            <span class="text-2xl">🐱</span>
+
+          <a href="cat-age-calculator.html" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:shadow-lg transition flex flex-col items-start gap-3 group">
+            <div class="w-12 h-12 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">🐱</div>
             <div>
-              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Cat Age in Human</div>
-              <div class="text-xs text-slate-500">Years & Life Stage</div>
+              <h3 class="font-bold text-slate-900 text-sm group-hover:text-indigo-600">Cat Age Converter</h3>
+              <p class="text-xs text-slate-500 mt-1">Accurate human years & feline life stages</p>
             </div>
+            <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition flex items-center gap-1 mt-auto">Calculate Now →</span>
           </a>
-          <a href="pregnancy-calculator.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center gap-3 group">
-            <span class="text-2xl">❤️</span>
+
+          <a href="pregnancy-calculator.html" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-rose-500 hover:shadow-lg transition flex flex-col items-start gap-3 group">
+            <div class="w-12 h-12 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">❤️</div>
             <div>
-              <div class="text-sm font-bold text-slate-900 group-hover:text-brand-700">Pregnancy Due</div>
-              <div class="text-xs text-slate-500">Gestation Timeline</div>
+              <h3 class="font-bold text-slate-900 text-sm group-hover:text-rose-600">Pregnancy Due Date</h3>
+              <p class="text-xs text-slate-500 mt-1">Gestation timeline & whelping/queening dates</p>
             </div>
+            <span class="text-xs font-semibold text-rose-600 group-hover:translate-x-1 transition flex items-center gap-1 mt-auto">Calculate Now →</span>
+          </a>
+
+          <a href="breeding-finder.html" class="bg-white p-5 rounded-xl border border-slate-200 hover:border-purple-500 hover:shadow-lg transition flex flex-col items-start gap-3 group">
+            <div class="w-12 h-12 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">🧬</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm group-hover:text-purple-600">Breeding Finder Tool</h3>
+              <p class="text-xs text-slate-500 mt-1">Ovulation dates, size compatibility & litter forecast</p>
+            </div>
+            <span class="text-xs font-semibold text-purple-600 group-hover:translate-x-1 transition flex items-center gap-1 mt-auto">Calculate Now →</span>
           </a>
         </div>
       </div>
