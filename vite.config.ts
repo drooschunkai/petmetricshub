@@ -1,7 +1,18 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import fs from 'fs';
 import {defineConfig} from 'vite';
+
+// Dynamically discover all .html files in the root folder so Vercel / vite build includes them
+const htmlInputs = fs
+  .readdirSync(__dirname)
+  .filter((file) => file.endsWith('.html'))
+  .reduce((acc, file) => {
+    const name = file === 'index.html' ? 'main' : file.replace('.html', '');
+    acc[name] = path.resolve(__dirname, file);
+    return acc;
+  }, {} as Record<string, string>);
 
 export default defineConfig(() => {
   return {
@@ -13,20 +24,12 @@ export default defineConfig(() => {
     },
     build: {
       rollupOptions: {
-        input: {
-          main: path.resolve(__dirname, 'index.html'),
-          dogCalorie: path.resolve(__dirname, 'dog-calorie-calculator.html'),
-          puppyFeeding: path.resolve(__dirname, 'puppy-feeding-calculator.html'),
-          catAge: path.resolve(__dirname, 'cat-age-calculator.html'),
-          pregnancy: path.resolve(__dirname, 'pregnancy-calculator.html'),
-        },
+        input: htmlInputs,
       },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
