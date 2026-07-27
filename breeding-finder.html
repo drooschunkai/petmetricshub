@@ -95,13 +95,39 @@
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-700">
-          <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
-          <a href="dog-calorie-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Dog Calorie Calculator</a>
-          <a href="puppy-feeding-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Puppy Feeding</a>
-          <a href="cat-age-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Cat Age Calculator</a>
-          <a href="pregnancy-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Pregnancy Due Date</a>
-          <a href="breeding-finder.html" class="bg-purple-50 text-purple-800 font-bold px-3 py-1.5 rounded-lg border-b-2 border-purple-600 transition">Pet Breed Finder</a>
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+
+          <!-- Dog Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Dog</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="dog-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="puppy-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Puppy Feeding</a>
+              <a href="pregnancy-calculator.html?pet=dog" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="dog-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Dog names</a>
+            </div>
+          </div>
+
+          <!-- Cat Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Cat</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="cat-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="kitten-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Kitten Feeding</a>
+              <a href="pregnancy-calculator.html?pet=cat" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="cat-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Cat names</a>
+            </div>
+          </div>
+
+          <!-- Breeding Finder -->
+          <a href="breeding-finder.html" class="bg-purple-50 text-purple-800 font-bold px-3 py-2 rounded-lg border-b-2 border-purple-600 transition">Breeding Finder</a>
         </nav>
 
         <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
@@ -110,13 +136,26 @@
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
-      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Home</a>
-      <a href="dog-calorie-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Dog Calorie Calculator</a>
-      <a href="puppy-feeding-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Puppy Feeding Calculator</a>
-      <a href="cat-age-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Cat Age Calculator</a>
-      <a href="pregnancy-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Pregnancy Calculator</a>
-      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md bg-purple-50 text-purple-800 font-semibold">Pet Breed Finder</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Home</a>
+      
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Dog</div>
+        <a href="dog-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="puppy-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Puppy Feeding</a>
+        <a href="pregnancy-calculator.html?pet=dog" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="dog-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Dog names</a>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Cat</div>
+        <a href="cat-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="kitten-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Kitten Feeding</a>
+        <a href="pregnancy-calculator.html?pet=cat" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="cat-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Cat names</a>
+      </div>
+
+      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md bg-purple-50 text-purple-800 font-bold">Breeding Finder</a>
     </div>
   </header>
 
@@ -317,12 +356,11 @@
   <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-3">
       <div class="flex justify-center gap-6 font-medium text-slate-700 flex-wrap">
-        <a href="index.html" class="hover:text-brand-600">Home</a>
-        <a href="dog-calorie-calculator.html" class="hover:text-brand-600">Dog Calorie Calculator</a>
-        <a href="puppy-feeding-calculator.html" class="hover:text-brand-600">Puppy Feeding</a>
-        <a href="cat-age-calculator.html" class="hover:text-brand-600">Cat Age Calculator</a>
-        <a href="pregnancy-calculator.html" class="hover:text-brand-600">Pregnancy Calculator</a>
-        <a href="breeding-finder.html" class="hover:text-brand-600">Pet Breed Finder</a>
+        <a href="index.html" class="hover:text-brand-600 transition">Home</a>
+        <a href="about-us.html" class="hover:text-brand-600 transition">About Us</a>
+        <a href="privacy-policy.html" class="hover:text-brand-600 transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-brand-600 transition">Terms</a>
+        <a href="disclaimer.html" class="hover:text-brand-600 transition">Disclaimer</a>
       </div>
       <p>© 2026 PetMetricsHub. Veterinary Science & Breed Metrics. Not a substitute for professional veterinary care.</p>
     </div>
@@ -487,6 +525,152 @@
         introBio: 'Famous for going limp with pleasure when held in human arms. They feature mesmerising blue eyes and gentle nature.',
         adultImage: 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=80',
         kittenImage: 'https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'birman',
+        name: 'Birman',
+        otherName: 'Sacred Cat of Burma',
+        lifeExpectancy: 'Between 12 and 16 years',
+        temperament: ['Gentle', 'Affectionate', 'Quiet', 'Social'],
+        sizeFemale: 'Approximately 8 - 10 in',
+        sizeMale: 'Approximately 9 - 11 in',
+        weightFemale: 'Between 6 and 10 lb',
+        weightMale: 'Between 10 and 15 lb',
+        coatColors: [
+          { name: 'Seal Point', hex: '#3f2314' },
+          { name: 'Blue Point', hex: '#718096' },
+          { name: 'Lilac', hex: '#a0aec0' }
+        ],
+        coatType: 'Semi-Long Silky',
+        eyeColors: [
+          { name: 'Deep Sapphire Blue', hex: '#1d4ed8' }
+        ],
+        price: 'The Birman costs approximately £600 - £1,100',
+        introBio: 'Striking pointed coat with pure white gloves on all four paws, vibrant blue eyes, and sweet gentle personality.',
+        adultImage: 'https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=700&q=80',
+        kittenImage: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'burmese',
+        name: 'Burmese Cat',
+        otherName: 'Copper Cat',
+        lifeExpectancy: 'Between 16 and 18 years',
+        temperament: ['People-oriented', 'Vocal', 'Playful', 'Affectionate'],
+        sizeFemale: 'Approximately 9 - 11 in',
+        sizeMale: 'Approximately 10 - 12 in',
+        weightFemale: 'Between 6 and 9 lb',
+        weightMale: 'Between 8 and 12 lb',
+        coatColors: [
+          { name: 'Sable / Brown', hex: '#451a03' },
+          { name: 'Champagne', hex: '#fde047' },
+          { name: 'Platinum', hex: '#cbd5e1' }
+        ],
+        coatType: 'Short Satin',
+        eyeColors: [
+          { name: 'Luminous Gold', hex: '#eab308' },
+          { name: 'Yellow', hex: '#facc15' }
+        ],
+        price: 'The Burmese Cat costs approximately £500 - £1,000',
+        introBio: 'Compacts and muscular with satin-like coats. Extremely social and known to stay playful throughout their long lives.',
+        adultImage: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=700&q=80',
+        kittenImage: 'https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'russian-blue',
+        name: 'Russian Blue',
+        otherName: 'Archangel Cat',
+        lifeExpectancy: 'Between 15 and 20 years',
+        temperament: ['Reserved', 'Gentle', 'Loyal', 'Quiet'],
+        sizeFemale: 'Approximately 9 - 10 in',
+        sizeMale: 'Approximately 10 - 12 in',
+        weightFemale: 'Between 7 and 10 lb',
+        weightMale: 'Between 10 and 12 lb',
+        coatColors: [
+          { name: 'Silver Blue', hex: '#64748b' }
+        ],
+        coatType: 'Short Plush Double Coat',
+        eyeColors: [
+          { name: 'Vivid Emerald Green', hex: '#10b981' }
+        ],
+        price: 'The Russian Blue costs approximately £600 - £1,200',
+        introBio: 'Famous for their shimmering silver-tipped blue coat, brilliant green eyes, and gentle, quiet elegance around family.',
+        adultImage: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=700&q=80',
+        kittenImage: 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'scottish-fold',
+        name: 'Scottish Fold',
+        otherName: 'Lop-eared Cat',
+        lifeExpectancy: 'Between 11 and 15 years',
+        temperament: ['Sweet', 'Adaptable', 'Calm', 'Loving'],
+        sizeFemale: 'Approximately 8 - 10 in',
+        sizeMale: 'Approximately 9 - 11 in',
+        weightFemale: 'Between 6 and 9 lb',
+        weightMale: 'Between 9 and 13 lb',
+        coatColors: [
+          { name: 'Silver Tabby', hex: '#94a3b8' },
+          { name: 'White', hex: '#f8fafc' },
+          { name: 'Blue', hex: '#475569' }
+        ],
+        coatType: 'Short Dense',
+        eyeColors: [
+          { name: 'Gold', hex: '#eab308' },
+          { name: 'Copper', hex: '#c2410c' }
+        ],
+        price: 'The Scottish Fold costs approximately £800 - £1,500',
+        introBio: 'Recognisable by their uniquely folded ears giving them an owl-like appearance. Sweet-tempered and devoted to their human family.',
+        adultImage: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80',
+        kittenImage: 'https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'siamese',
+        name: 'Siamese Cat',
+        otherName: 'Meezer',
+        lifeExpectancy: 'Between 15 and 20 years',
+        temperament: ['Vocal', 'Affectionate', 'Intelligent', 'Social'],
+        sizeFemale: 'Approximately 8 - 10 in',
+        sizeMale: 'Approximately 10 - 12 in',
+        weightFemale: 'Between 6 and 10 lb',
+        weightMale: 'Between 8 and 12 lb',
+        coatColors: [
+          { name: 'Seal Point', hex: '#451a03' },
+          { name: 'Chocolate Point', hex: '#78350f' },
+          { name: 'Blue Point', hex: '#64748b' },
+          { name: 'Lilac Point', hex: '#94a3b8' }
+        ],
+        coatType: 'Short Fine',
+        eyeColors: [
+          { name: 'Vivid Deep Blue', hex: '#0284c7' }
+        ],
+        price: 'The Siamese Cat costs approximately £400 - £900',
+        introBio: 'One of the oldest and most vocal cat breeds, featuring sleek bodies, almond-shaped blue eyes, and striking color points.',
+        adultImage: 'https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=700&q=80',
+        kittenImage: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'sphynx',
+        name: 'Sphynx Cat',
+        otherName: 'Hairless Cat',
+        lifeExpectancy: 'Between 12 and 15 years',
+        temperament: ['Extroverted', 'Warm', 'Affectionate', 'Curious'],
+        sizeFemale: 'Approximately 8 - 10 in',
+        sizeMale: 'Approximately 9 - 10 in',
+        weightFemale: 'Between 6 and 9 lb',
+        weightMale: 'Between 8 and 12 lb',
+        coatColors: [
+          { name: 'Pink / Peach Skin', hex: '#fecdd3' },
+          { name: 'Dark Slate', hex: '#334155' }
+        ],
+        coatType: 'Hairless / Fine Down',
+        eyeColors: [
+          { name: 'Green', hex: '#10b981' },
+          { name: 'Blue', hex: '#0284c7' },
+          { name: 'Yellow', hex: '#eab308' }
+        ],
+        price: 'The Sphynx Cat costs approximately £900 - £1,800',
+        introBio: 'Fascinating, hairless, heat-seeking cuddle lovers that form intense bonds with owners and love sleeping under warm blankets.',
+        adultImage: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=700&q=80',
+        kittenImage: 'https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=700&q=80'
       }
     ];
 

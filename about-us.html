@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — PetMetricsHub</title>
+  <meta name="description" content="Learn about PetMetricsHub, our mission to provide science-backed veterinary calculators, and our commitment to pet nutrition and care." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-xl shadow-md group-hover:bg-brand-700 transition">
+            🐾
+          </div>
+          <div>
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">PetMetrics<span class="text-brand-600">Hub</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Vet-Approved Calculators</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+
+          <!-- Dog Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Dog</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="dog-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="puppy-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Puppy Feeding</a>
+              <a href="pregnancy-calculator.html?pet=dog" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="dog-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Dog names</a>
+            </div>
+          </div>
+
+          <!-- Cat Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Cat</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="cat-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="kitten-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Kitten Feeding</a>
+              <a href="pregnancy-calculator.html?pet=cat" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="cat-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Cat names</a>
+            </div>
+          </div>
+
+          <!-- Breeding Finder -->
+          <a href="breeding-finder.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Breeding Finder</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Home</a>
+      
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Dog</div>
+        <a href="dog-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="puppy-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Puppy Feeding</a>
+        <a href="pregnancy-calculator.html?pet=dog" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="dog-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Dog names</a>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Cat</div>
+        <a href="cat-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="kitten-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Kitten Feeding</a>
+        <a href="pregnancy-calculator.html?pet=cat" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="cat-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Cat names</a>
+      </div>
+
+      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Breeding Finder</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-brand-50 via-white to-slate-50 border-b border-slate-200 py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+        🐾 Driven by Veterinary Science & Compassion
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        About <span class="text-brand-600">PetMetricsHub</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+        Empowering pet parents, breeders, and rescue organizations with evidence-based calculation tools grounded in modern veterinary research.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full space-y-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
+      
+      <!-- Section 1: Our Mission -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-brand-600 pl-3">Our Mission</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          At <strong>PetMetricsHub</strong>, our mission is simple: to make precision pet care accessible to everyone. Every dog and cat is unique, with specific metabolic needs, growth rates, and life stage requirements. We bridge the gap between complex clinical formulas and daily pet care, providing clear, trustworthy, and actionable metrics.
+        </p>
+      </section>
+
+      <!-- Section 2: Grounded in Veterinary Standards -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-brand-600 pl-3">Science-Backed Formulas</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          We believe in evidence-based animal nutrition and health guidelines. Our interactive tools utilize peer-reviewed mathematical models published by leading veterinary bodies:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1">WSAVA</h3>
+            <p class="text-xs text-slate-600">World Small Animal Veterinary Association nutritional assessment equations ($RER = 70 \times kg^{0.75}$).</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1">AAHA</h3>
+            <p class="text-xs text-slate-600">American Animal Hospital Association weight management, body condition scoring, and growth guidelines.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1">AAFP</h3>
+            <p class="text-xs text-slate-600">American Association of Feline Practitioners age stage matrices and senior feline health care standards.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: What We Offer -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-brand-600 pl-3">Our Precision Tools</h2>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition border border-slate-100">
+            <span class="text-2xl">🐶</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Dog Calorie & Portion Calculator</h3>
+              <p class="text-xs text-slate-600">Calculates precise daily kilocalories and kibble/canned food portions tailored for adult dogs across all activity and neuter statuses.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition border border-slate-100">
+            <span class="text-2xl">🦴</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Puppy Feeding & Meal Schedule Calculator</h3>
+              <p class="text-xs text-slate-600">Determines age-appropriate growth multipliers and daily meal frequencies for toy, medium, large, and giant breed puppies.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition border border-slate-100">
+            <span class="text-2xl">🐱</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Cat Age to Human Years Calculator</h3>
+              <p class="text-xs text-slate-600">Converts feline chronological age into human equivalent years based on true biological maturation phases.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition border border-slate-100">
+            <span class="text-2xl">❤️</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Dog & Cat Pregnancy Gestation Calculator</h3>
+              <p class="text-xs text-slate-600">Generates accurate target due dates and milestone timelines for ultrasound diagnostics, feeding escalation, and whelping/queening preparation.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition border border-slate-100">
+            <span class="text-2xl">🧬</span>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Breeding Finder & Compatibility Tool</h3>
+              <p class="text-xs text-slate-600">Helps breeders analyze sire/dam size compatibility, heat cycle windows, ovulation dates, and expected litter sizes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Privacy & Ethics -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-brand-600 pl-3">User Privacy & Responsible Care</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Your privacy matters to us. All numerical calculations on PetMetricsHub run locally in your browser. We do not store or sell your pet's health metrics.
+        </p>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          While our calculators provide reliable starting points, they are intended for educational purposes and do not replace personalized care from a licensed veterinarian.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-sm mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div>© 2026 PetMetricsHub. All rights reserved. Educational tool only. Consult a veterinarian.</div>
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="about-us.html" class="hover:text-white transition">About Us</a>
+        <a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-white transition">Terms</a>
+        <a href="disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }
+  </script>
+</body>
+</html>

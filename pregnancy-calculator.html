@@ -98,13 +98,39 @@
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-700">
-          <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
-          <a href="dog-calorie-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Dog Calorie Calculator</a>
-          <a href="puppy-feeding-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Puppy Feeding</a>
-          <a href="cat-age-calculator.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Cat Age Calculator</a>
-          <a href="pregnancy-calculator.html" class="bg-emerald-50 text-emerald-800 font-bold px-3 py-1.5 rounded-lg border-b-2 border-emerald-600 transition">Pregnancy Due Date</a>
-          <a href="breeding-finder.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Breeding Finder</a>
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+
+          <!-- Dog Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Dog</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="dog-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="puppy-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Puppy Feeding</a>
+              <a href="pregnancy-calculator.html?pet=dog" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="dog-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Dog names</a>
+            </div>
+          </div>
+
+          <!-- Cat Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Cat</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="cat-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="kitten-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Kitten Feeding</a>
+              <a href="pregnancy-calculator.html?pet=cat" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="cat-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Cat names</a>
+            </div>
+          </div>
+
+          <!-- Breeding Finder -->
+          <a href="breeding-finder.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Breeding Finder</a>
         </nav>
 
         <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
@@ -113,13 +139,26 @@
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2">
-      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Home</a>
-      <a href="dog-calorie-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Dog Calorie Calculator</a>
-      <a href="puppy-feeding-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Puppy Feeding Calculator</a>
-      <a href="cat-age-calculator.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Cat Age Calculator</a>
-      <a href="pregnancy-calculator.html" class="block py-2 px-3 rounded-md bg-rose-50 text-rose-800 font-semibold">Pregnancy Calculator</a>
-      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50">Breeding Finder</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Home</a>
+      
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Dog</div>
+        <a href="dog-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="puppy-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Puppy Feeding</a>
+        <a href="pregnancy-calculator.html?pet=dog" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="dog-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Dog names</a>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Cat</div>
+        <a href="cat-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="kitten-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Kitten Feeding</a>
+        <a href="pregnancy-calculator.html?pet=cat" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="cat-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Cat names</a>
+      </div>
+
+      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Breeding Finder</a>
     </div>
   </header>
 
@@ -396,11 +435,12 @@
   <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-sm mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
       <div>© 2026 PetMetricsHub. Educational tool only. Consult a veterinarian.</div>
-      <div class="flex gap-4">
-        <a href="index.html" class="hover:text-white">Home</a>
-        <a href="dog-calorie-calculator.html" class="hover:text-white">Dog Calorie Calculator</a>
-        <a href="puppy-feeding-calculator.html" class="hover:text-white">Puppy Feeding</a>
-        <a href="cat-age-calculator.html" class="hover:text-white">Cat Age Calculator</a>
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="about-us.html" class="hover:text-white transition">About Us</a>
+        <a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-white transition">Terms</a>
+        <a href="disclaimer.html" class="hover:text-white transition">Disclaimer</a>
       </div>
     </div>
   </footer>

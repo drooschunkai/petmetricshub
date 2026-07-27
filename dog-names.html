@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog Name Finder & Idea Generator — PetMetricsHub</title>
+  <meta name="description" content="Discover popular, unique, cute, and classic dog names. Filter dog name ideas by gender, personality traits, style, and breed characteristics." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-xl shadow-md group-hover:bg-brand-700 transition">
+            🐾
+          </div>
+          <div>
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">PetMetrics<span class="text-brand-600">Hub</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Vet-Approved Calculators</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+
+          <!-- Dog Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 text-emerald-800 font-bold border-b-2 border-emerald-600 transition focus:outline-none">
+              <span>Dog</span>
+              <svg class="w-4 h-4 text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="dog-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="puppy-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Puppy Feeding</a>
+              <a href="pregnancy-calculator.html?pet=dog" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="dog-names.html" class="block px-4 py-2 text-xs font-bold text-emerald-600 bg-brand-50">Dog names</a>
+            </div>
+          </div>
+
+          <!-- Cat Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Cat</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="cat-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="kitten-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Kitten Feeding</a>
+              <a href="pregnancy-calculator.html?pet=cat" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="cat-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Cat names</a>
+            </div>
+          </div>
+
+          <!-- Breeding Finder -->
+          <a href="breeding-finder.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Breeding Finder</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Home</a>
+      
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Dog</div>
+        <a href="dog-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="puppy-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Puppy Feeding</a>
+        <a href="pregnancy-calculator.html?pet=dog" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="dog-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm font-semibold text-emerald-700 bg-brand-50">Dog names</a>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Cat</div>
+        <a href="cat-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="kitten-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Kitten Feeding</a>
+        <a href="pregnancy-calculator.html?pet=cat" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="cat-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Cat names</a>
+      </div>
+
+      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Breeding Finder</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full space-y-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
+      
+      <div class="border-b border-slate-200 pb-6 text-center sm:text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200 mb-3">
+          🐶 Canine Naming Inspiration
+        </span>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Dog Name Finder & Idea Generator</h1>
+        <p class="text-sm text-slate-600 mt-2">Explore hundreds of curated male, female, and unisex dog names filtered by style, category, and personality.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Gender</label>
+          <select id="filter-gender" class="w-full p-2 text-sm rounded-lg border border-slate-300">
+            <option value="all">All Genders</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="unisex">Unisex</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Style / Vibe</label>
+          <select id="filter-style" class="w-full p-2 text-sm rounded-lg border border-slate-300">
+            <option value="all">All Styles</option>
+            <option value="classic">Classic</option>
+            <option value="cute">Cute & Playful</option>
+            <option value="tough">Tough & Strong</option>
+            <option value="royal">Royal & Elegant</option>
+            <option value="nature">Nature & Food</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button id="random-btn" class="w-full py-2 bg-brand-600 text-white font-bold text-sm rounded-lg hover:bg-brand-700 transition">
+            🎲 Random Name Pick
+          </button>
+        </div>
+      </div>
+
+      <!-- Names Grid -->
+      <div id="names-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <!-- JS Populated -->
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-sm mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div>© 2026 PetMetricsHub. Educational tool only. Consult a veterinarian.</div>
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="about-us.html" class="hover:text-white transition">About Us</a>
+        <a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-white transition">Terms</a>
+        <a href="disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    const dogNames = [
+      { name: "Bella", gender: "female", style: "classic", desc: "Italian for beautiful, #1 popular name." },
+      { name: "Max", gender: "male", style: "classic", desc: "Short for Maximilian, timeless & friendly." },
+      { name: "Luna", gender: "female", style: "nature", desc: "Moon goddess name, beloved for silver/black coats." },
+      { name: "Charlie", gender: "unisex", style: "classic", desc: "Friendly, warm, and cheerful." },
+      { name: "Milo", gender: "male", style: "cute", desc: "Playful, spirited, and affectionate." },
+      { name: "Daisy", gender: "female", style: "nature", desc: "Bright, sweet flower name for happy dogs." },
+      { name: "Thor", gender: "male", style: "tough", desc: "Norse god of thunder, great for large breeds." },
+      { name: "Rocky", gender: "male", style: "tough", desc: "Strong, resilient, and athletic." },
+      { name: "Zeus", gender: "male", style: "royal", desc: "King of gods, bold and majestic." },
+      { name: "Sadie", gender: "female", style: "classic", desc: "Princess in Hebrew, gentle and loyal." },
+      { name: "Teddy", gender: "unisex", style: "cute", desc: "Soft, cuddly like a teddy bear." },
+      { name: "Coco", gender: "unisex", style: "nature", desc: "Perfect for brown, chocolate, or warm coats." },
+      { name: "Duke", gender: "male", style: "royal", desc: "Noble title for distinguished dogs." },
+      { name: "Waffles", gender: "unisex", style: "nature", desc: "Food-inspired, adorable and quirky." },
+      { name: "Bear", gender: "male", style: "tough", desc: "Big, fluffy, and protective." },
+      { name: "Lola", gender: "female", style: "cute", desc: "Spirited, fun-loving, and sweet." },
+      { name: "Winston", gender: "male", style: "royal", desc: "British elegance, classic bulldog favorite." },
+      { name: "Penny", gender: "female", style: "cute", desc: "Small, shiny, and joyful." },
+      { name: "Oreo", gender: "unisex", style: "nature", desc: "Popular for black-and-white coats." },
+      { name: "Cooper", gender: "male", style: "classic", desc: "Reliable, warm, and friendly." }
+    ];
+
+    const grid = document.getElementById('names-grid');
+    const genderSel = document.getElementById('filter-gender');
+    const styleSel = document.getElementById('filter-style');
+    const randomBtn = document.getElementById('random-btn');
+
+    function render() {
+      const g = genderSel.value;
+      const s = styleSel.value;
+
+      const filtered = dogNames.filter(n => {
+        const matchG = g === 'all' || n.gender === g || n.gender === 'unisex';
+        const matchS = s === 'all' || n.style === s;
+        return matchG && matchS;
+      });
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="p-3 bg-slate-50 hover:bg-brand-50 border border-slate-200 rounded-xl transition">
+          <div class="font-extrabold text-slate-900 text-base">${item.name}</div>
+          <div class="flex items-center gap-1 mt-1">
+            <span class="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">${item.gender}</span>
+            <span class="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">${item.style}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    genderSel.addEventListener('change', render);
+    styleSel.addEventListener('change', render);
+
+    randomBtn.addEventListener('click', () => {
+      const pick = dogNames[Math.floor(Math.random() * dogNames.length)];
+      alert(`🐾 Random Dog Name Pick: ${pick.name}! (${pick.desc})`);
+    });
+
+    render();
+  </script>
+</body>
+</html>
