@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Breed Finder — A-Z Canine Directory & Care Profiles | PetMetricsHub</title>
+  <meta name="description" content="Explore A-Z dog breeds, temperament, care requirements, activity demands, exercise times, puppy vs adult profiles, and expert guidance.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            woodgreen: {
+              light: '#059669',
+              DEFAULT: '#044e33',
+              dark: '#023321',
+              accent: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .adsense-placeholder {
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      margin: 1.5rem 0;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .adsense-label {
+      font-size: 0.65rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-200 group-hover:scale-105 transition duration-200">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-black text-xl tracking-tight text-slate-900 group-hover:text-emerald-800 transition">PetMetrics<span class="text-emerald-600">Hub</span></span>
+            <span class="block text-[10px] font-bold tracking-widest text-slate-400 uppercase">DOG BREED DIRECTORY</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Home</a>
+
+          <!-- Dog Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800 font-bold border-b-2 border-emerald-600 transition focus:outline-none">
+              <span>Dog</span>
+              <svg class="w-4 h-4 text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="dog-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="puppy-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Puppy Feeding</a>
+              <a href="pregnancy-calculator.html?pet=dog" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="dog-breeds.html" class="block px-4 py-2 text-xs font-bold text-emerald-700 bg-emerald-50">Dog Breeds</a>
+              <a href="dog-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Dog names</a>
+            </div>
+          </div>
+
+          <!-- Cat Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition focus:outline-none">
+              <span>Cat</span>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-2 hidden group-hover:block group-focus-within:block z-50">
+              <a href="cat-calorie-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Calorie Calculator</a>
+              <a href="kitten-feeding-calculator.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Kitten Feeding</a>
+              <a href="pregnancy-calculator.html?pet=cat" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Pregnancy Due Date</a>
+              <a href="cat-breeds.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Cat Breeds</a>
+              <a href="cat-names.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Cat names</a>
+            </div>
+          </div>
+
+          <!-- Breeding Finder -->
+          <a href="breeding-finder.html" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-emerald-800 transition">Breeding Finder</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Navigation">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Home</a>
+      
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Dog</div>
+        <a href="dog-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="puppy-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Puppy Feeding</a>
+        <a href="pregnancy-calculator.html?pet=dog" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="dog-breeds.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm font-bold text-emerald-800 bg-emerald-50">Dog Breeds</a>
+        <a href="dog-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Dog names</a>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 my-1">Cat</div>
+        <a href="cat-calorie-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Calorie Calculator</a>
+        <a href="kitten-feeding-calculator.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Kitten Feeding</a>
+        <a href="pregnancy-calculator.html?pet=cat" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Pregnancy Due Date</a>
+        <a href="cat-breeds.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Cat Breeds</a>
+        <a href="cat-names.html" class="block py-1.5 pl-6 pr-3 rounded-md text-sm text-slate-700 hover:bg-slate-50">Cat names</a>
+      </div>
+
+      <a href="breeding-finder.html" class="block py-2 px-3 rounded-md text-slate-700 hover:bg-slate-50 font-medium">Breeding Finder</a>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main class="flex-grow">
+    <div class="bg-woodgreen text-white py-12 px-4 sm:px-6 lg:px-8 shadow-inner">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="p-2 bg-emerald-600/40 rounded-xl text-emerald-300">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Dog Breed Finder</h1>
+        </div>
+        <p class="text-emerald-100 max-w-2xl text-sm sm:text-base leading-relaxed mt-2">
+          Expert canine guidance and A-Z directory of dog breeds with detailed profiles on exercise needs, temperament, grooming, costs, and puppy care.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="mt-8 max-w-2xl flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input type="text" id="dog-search-input" placeholder="Search dog breed name (e.g. Beagle, Golden Retriever)..." class="w-full pl-10 pr-4 py-3.5 rounded-xl text-slate-900 bg-white text-sm font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <!-- AdSense Top -->
+      <div class="adsense-placeholder">
+        <span class="adsense-label">ADVERTISEMENT</span>
+        <span>AdSense Banner Slot</span>
+      </div>
+
+      <!-- A-Z Letter Nav Bar -->
+      <div class="mb-8 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Filter By Letter</div>
+        <div id="dog-letter-bar" class="flex flex-wrap gap-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Dog Detail Modal/View (Hidden by default) -->
+      <div id="dog-detail-view" class="hidden mb-12 bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 transition duration-300">
+        <!-- Content inserted dynamically -->
+      </div>
+
+      <!-- Dog Grid -->
+      <div id="dog-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dog cards rendered dynamically -->
+      </div>
+
+      <!-- AdSense Bottom -->
+      <div class="adsense-placeholder mt-12">
+        <span class="adsense-label">ADVERTISEMENT</span>
+        <span>AdSense Banner Slot</span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <div class="flex flex-wrap justify-center gap-6 text-slate-300 font-medium">
+        <a href="index.html" class="hover:text-emerald-400 transition">Home</a>
+        <a href="dog-calorie-calculator.html" class="hover:text-emerald-400 transition">Dog Calorie Calculator</a>
+        <a href="cat-calorie-calculator.html" class="hover:text-emerald-400 transition">Cat Calorie Calculator</a>
+        <a href="dog-breeds.html" class="hover:text-emerald-400 transition">Dog Breeds</a>
+        <a href="cat-breeds.html" class="hover:text-emerald-400 transition">Cat Breeds</a>
+        <a href="about-us.html" class="hover:text-emerald-400 transition">About Us</a>
+        <a href="privacy-policy.html" class="hover:text-emerald-400 transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-emerald-400 transition">Terms</a>
+        <a href="disclaimer.html" class="hover:text-emerald-400 transition">Disclaimer</a>
+      </div>
+      <p>© 2026 PetMetricsHub. Veterinary Science & Breed Metrics. Not a substitute for professional veterinary care.</p>
+    </div>
+  </footer>
+
+  <!-- DATA & APP LOGIC -->
+  <script src="dog-breeds-data.js"></script>
+  <script>
+    let currentDogLetter = 'ALL';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Setup Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Render letter filter buttons
+      renderDogLetterBar();
+
+      // Initial Render
+      renderDogGrid(DOG_BREEDS);
+
+      // Search Handler
+      const searchInput = document.getElementById('dog-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const query = e.target.value.toLowerCase().trim();
+          if (!query) {
+            filterDogByLetter(currentDogLetter);
+            return;
+          }
+          const filtered = DOG_BREEDS.filter(d => 
+            d.name.toLowerCase().includes(query) || 
+            (d.group && d.group.toLowerCase().includes(query))
+          );
+          renderDogGrid(filtered);
+        });
+      }
+    });
+
+    function renderDogLetterBar() {
+      const container = document.getElementById('dog-letter-bar');
+      if (!container) return;
+
+      const letters = ['ALL', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+      
+      container.innerHTML = letters.map(letter => `
+        <button onclick="filterDogByLetter('${letter}')" id="btn-letter-${letter}" class="w-9 h-9 rounded-lg font-bold text-xs transition flex items-center justify-center ${letter === 'ALL' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          ${letter}
+        </button>
+      `).join('');
+    }
+
+    function filterDogByLetter(letter) {
+      currentDogLetter = letter;
+      const letters = ['ALL', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+      
+      letters.forEach(l => {
+        const btn = document.getElementById(`btn-letter-${l}`);
+        if (btn) {
+          if (l === letter) {
+            btn.className = 'w-9 h-9 rounded-lg font-bold text-xs transition flex items-center justify-center bg-emerald-600 text-white shadow';
+          } else {
+            btn.className = 'w-9 h-9 rounded-lg font-bold text-xs transition flex items-center justify-center bg-slate-100 text-slate-700 hover:bg-slate-200';
+          }
+        }
+      });
+
+      if (letter === 'ALL') {
+        renderDogGrid(DOG_BREEDS);
+      } else {
+        const filtered = DOG_BREEDS.filter(d => d.name.toUpperCase().startsWith(letter));
+        renderDogGrid(filtered);
+      }
+    }
+
+    function renderDogGrid(breeds) {
+      const container = document.getElementById('dog-grid-container');
+      if (!container) return;
+
+      if (!breeds || breeds.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-12 text-center text-slate-500 font-medium bg-white rounded-2xl border border-slate-200">
+            No dog breeds found matching your criteria.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = breeds.map(dog => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:shadow-lg transition duration-200 group">
+          <div class="relative h-56 bg-slate-100 overflow-hidden">
+            <img src="${dog.adultImage}" alt="${dog.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+            <span class="absolute top-3 left-3 bg-slate-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
+              ${dog.group || 'Dog Breed'}
+            </span>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition">${dog.name}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${dog.expertNote || dog.temperamentText || ''}</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div><span class="text-slate-400 font-medium">Weight:</span> <strong class="text-slate-800">${dog.glance?.weight || 'N/A'}</strong></div>
+              <div><span class="text-slate-400 font-medium">Size:</span> <strong class="text-slate-800">${dog.glance?.size || 'N/A'}</strong></div>
+              <div><span class="text-slate-400 font-medium">Exercise:</span> <strong class="text-slate-800">${dog.glance?.exercise || 'N/A'}</strong></div>
+              <div><span class="text-slate-400 font-medium">Lifespan:</span> <strong class="text-slate-800">${dog.glance?.life || 'N/A'}</strong></div>
+            </div>
+
+            <button onclick="openDogDetail('${dog.id}')" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
+              <span>View Full Breed Profile</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDogDetail(dogId) {
+      const dog = DOG_BREEDS.find(d => d.id === dogId);
+      if (!dog) return;
+
+      const detailView = document.getElementById('dog-detail-view');
+      const gridContainer = document.getElementById('dog-grid-container');
+
+      gridContainer.classList.add('hidden');
+      detailView.classList.remove('hidden');
+
+      detailView.innerHTML = `
+        <div class="flex justify-between items-center pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">${dog.group || 'Canine Breed'}</span>
+            <h2 class="text-3xl font-black text-slate-900 mt-1">${dog.name}</h2>
+          </div>
+          <button onclick="closeDogDetail()" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition font-bold text-xs flex items-center gap-1">
+            ✕ Close Profile
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+          <!-- Left Column: Photo & Photo Switcher -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
+              <img id="dog-display-photo" src="${dog.adultImage}" alt="${dog.name}" class="w-full h-full object-cover">
+            </div>
+
+            <div class="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button id="photo-tab-adult" onclick="switchDogPhotoTab('${dog.id}', 'adult')" class="flex-1 py-2 font-bold text-xs text-emerald-700 bg-white rounded-lg shadow-sm transition">
+                Adult Dog
+              </button>
+              <button id="photo-tab-puppy" onclick="switchDogPhotoTab('${dog.id}', 'puppy')" class="flex-1 py-2 font-bold text-xs text-slate-500 hover:text-slate-800 transition">
+                Puppy
+              </button>
+            </div>
+
+            <!-- Cost Info -->
+            ${dog.costText ? `
+              <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
+                <span class="text-xs font-bold text-emerald-800 uppercase tracking-wide block">Average Purchase Cost</span>
+                <p class="text-sm font-semibold text-emerald-900 mt-1">${dog.costText}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Right Column: Stats & Expert Overview -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- At a Glance Grid -->
+            <div>
+              <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">At A Glance Metrics</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase">Weight</span>
+                  <span class="text-xs font-extrabold text-slate-800">${dog.glance?.weight || 'N/A'}</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase">Size</span>
+                  <span class="text-xs font-extrabold text-slate-800">${dog.glance?.size || 'N/A'}</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase">Shedding</span>
+                  <span class="text-xs font-extrabold text-slate-800">${dog.glance?.shedding || 'N/A'}</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase">Daily Exercise</span>
+                  <span class="text-xs font-extrabold text-slate-800">${dog.glance?.exercise || 'N/A'}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Temperament & Expert Note -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Temperament & Personality</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${dog.temperamentText || dog.expertNote || ''}</p>
+
+              ${dog.expertNote ? `
+                <div class="p-4 bg-slate-50 rounded-2xl border-l-4 border-emerald-600">
+                  <p class="text-xs italic text-slate-700">"${dog.expertNote}"</p>
+                  ${dog.expertName ? `<p class="text-[10px] font-bold text-slate-900 mt-2">— ${dog.expertName} (${dog.expertRole})</p>` : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Ratings Bars -->
+            ${dog.ratings ? `
+              <div class="space-y-2">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Breed Trait Scorecard</h4>
+                
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex justify-between font-bold text-slate-700">
+                    <span>Affectionate Level</span>
+                    <span>${dog.ratings.affectionate}/5</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width: ${(dog.ratings.affectionate / 5) * 100}%"></div>
+                  </div>
+
+                  <div class="flex justify-between font-bold text-slate-700 pt-1">
+                    <span>Sociable with strangers</span>
+                    <span>${dog.ratings.sociablePeople}/5</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width: ${(dog.ratings.sociablePeople / 5) * 100}%"></div>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-4">
+              <button onclick="closeDogDetail()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
+                ← Back to All Dog Breeds
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      detailView.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function switchDogPhotoTab(dogId, mode) {
+      const dog = DOG_BREEDS.find(d => d.id === dogId);
+      if (!dog) return;
+
+      const img = document.getElementById('dog-display-photo');
+      const tabAdult = document.getElementById('photo-tab-adult');
+      const tabPuppy = document.getElementById('photo-tab-puppy');
+
+      if (mode === 'adult') {
+        img.src = dog.adultImage;
+        tabAdult.className = "flex-1 py-2 font-bold text-xs text-emerald-700 bg-white rounded-lg shadow-sm transition";
+        tabPuppy.className = "flex-1 py-2 font-bold text-xs text-slate-500 hover:text-slate-800 transition";
+      } else {
+        img.src = dog.puppyImage || dog.adultImage;
+        tabPuppy.className = "flex-1 py-2 font-bold text-xs text-emerald-700 bg-white rounded-lg shadow-sm transition";
+        tabAdult.className = "flex-1 py-2 font-bold text-xs text-slate-500 hover:text-slate-800 transition";
+      }
+    }
+
+    function closeDogDetail() {
+      document.getElementById('dog-detail-view').classList.add('hidden');
+      document.getElementById('dog-grid-container').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
